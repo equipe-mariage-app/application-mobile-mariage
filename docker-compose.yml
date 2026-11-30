@@ -1,6 +1,6 @@
 services:
   flutter-workspace:
-    image: ghcr.io/cirruslabs/flutter:stable
+    image: ghcr.io/cirruslabs/flutter@sha256:46691e311715845de03a3ba4753a475476936805b29431b1f00f1816981033f8
     volumes:
       # Monte le dossier parent (racine du projet) dans le conteneur
       - ./:/workspace:cached

@@ -1,118 +1,52 @@
-# 💍 Application Mobile Mariage
+# Sallio
 
-Bienvenue sur le dépôt du projet de développement mobile ! Ce projet utilise **Flutter** et est entièrement conteneurisé avec **Docker** et **Dev Containers** pour garantir un environnement de développement strict, identique pour tous, et sans conflits de versions.
+Sallio est une application Flutter de recherche et de réservation de salles événementielles. Le SDK commun de l’équipe est **Flutter 3.44.0 stable avec Dart 3.12.0**.
 
----
+## Cloner le dépôt
 
-## ⚠️ L'Éditeur Obligatoire : Visual Studio Code
+```bash
+git clone https://github.com/equipe-mariage-app/application-mobile-mariage.git
+cd application-mobile-mariage
+```
 
-Pour que ce projet fonctionne de manière magique et automatisée, **toute l'équipe doit obligatoirement utiliser Visual Studio Code**. 
-Les autres IDE (comme Android Studio ou IntelliJ) ne sauront pas se connecter automatiquement à notre conteneur Docker.
+## Android Studio avec le SDK local
 
----
+1. Installer [Flutter 3.44.0](https://docs.flutter.dev/install/archive) et les plugins Flutter et Dart dans Android Studio.
+2. Ouvrir la racine du projet, qui contient `pubspec.yaml`. Dans **Settings → Languages & Frameworks → Flutter**, sélectionner le dossier du SDK Flutter 3.44.0. Ajouter son dossier `bin` au PATH pour utiliser les commandes ci-dessous.
+3. Dans **Tools → SDK Manager**, installer Android SDK Platform **API 36**, Android SDK Command-line Tools et **NDK (Side by side) 28.2.13676358**. Vérifier l’environnement et les licences avec `flutter doctor -v`.
+4. Dans **Tools → Device Manager**, démarrer un émulateur ou connecter un téléphone Android. Sélectionner l’appareil puis lancer `lib/main.dart` avec **Run**.
 
-## 🚀 1. Prérequis (À installer une seule fois)
+Depuis la racine du projet, vérifier le SDK et le code :
 
-Avant de commencer, assurez-vous d'avoir installé les outils suivants sur votre ordinateur :
+```bash
+flutter --version
+flutter pub get
+flutter analyze --no-pub
+flutter test --no-pub
+```
 
-1. **[Git](https://git-scm.com/)** : Pour télécharger le projet.
-2. **[Docker Desktop](https://www.docker.com/products/docker-desktop/)** : Le moteur qui fera tourner notre environnement Flutter. *(Assurez-vous qu'il est allumé et tourne en arrière-plan)*.
-3. **[Visual Studio Code](https://code.visualstudio.com/)** : L'éditeur de code de l'équipe.
-4. **L'extension VS Code "Dev Containers"** : 
-   - Ouvrez VS Code.
-   - Allez dans les Extensions (sur la barre de gauche).
-   - Cherchez **"Dev Containers"** (par Microsoft) et installez-la.
+## VS Code avec Dev Containers
 
----
+1. Installer Docker avec Compose, VS Code et l’extension **Dev Containers**.
+2. Démarrer Docker, ouvrir la racine du dépôt dans VS Code et choisir **Dev Containers: Reopen in Container**. Si le conteneur existait avant le changement d’image, choisir **Dev Containers: Rebuild Container**.
+3. Dans le terminal du conteneur, lancer les mêmes commandes Flutter que ci-dessus. Docker Compose fixe l’image par son digest pour conserver exactement le SDK testé.
 
-## 🛠️ 2. Démarrage Rapide (Le Workflow de l'équipe)
+Pour vérifier depuis un terminal hôte, exécuter toutes les étapes dans le même conteneur afin qu’elles utilisent le même cache de dépendances :
 
-Vous n'avez **PAS** besoin d'installer Flutter manuellement sur votre machine. Suivez ces étapes :
+```bash
+docker compose run --rm flutter-workspace sh -c 'flutter --version && flutter pub get && flutter analyze --no-pub && flutter test --no-pub'
+```
 
-1. **Cloner le projet :**
-   ```bash
-   git clone [https://github.com/Kemadjou-Cabrel/application-mobile-mariage.git](https://github.com/Kemadjou-Cabrel/application-mobile-mariage.git)
-   cd application-mobile-mariage
-   ```
+Après un passage entre le SDK local et le conteneur, relancer `flutter pub get` dans l’environnement utilisé pour régénérer les chemins de dépendances.
 
-2. **Ouvrir avec VS Code :**
-   ```bash
-   code .
-   ```
+Pour un aperçu Web, démarrer le service avec `docker compose up -d flutter-workspace`, puis lancer :
 
-3. **Plonger dans le conteneur :**
-   Dès l'ouverture, VS Code va détecter notre configuration.
-   - Une notification bleue apparaîtra en bas à droite. Cliquez sur **"Reopen in Container"** (Rouvrir dans le conteneur).
-   - *Si elle n'apparaît pas : appuyez sur `F1`, tapez "Reopen in Container" et sélectionnez l'option.*
-   
-   > ☕ **Patientez :** VS Code va automatiquement lancer Docker, construire l'image de Flutter, et installer les extensions nécessaires. Vous saurez que vous êtes à l'intérieur quand un indicateur vert/bleu `Dev Container` apparaîtra en bas à gauche.
+```bash
+docker compose exec flutter-workspace flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080
+```
 
----
+Ouvrir [localhost:8080](http://localhost:8080). Pour arrêter le service, utiliser `docker compose stop flutter-workspace`.
 
-## 🐳 3. Gestion Avancée du Conteneur Docker (Lancement & Déploiement)
+## Contribuer
 
-Bien que VS Code gère le conteneur automatiquement pour le développement, vous pouvez avoir besoin de lancer ou déployer l'infrastructure manuellement depuis votre terminal classique (PowerShell / Bash local).
-
-Voici les commandes `docker compose` à exécuter à la racine du projet (là où se trouve le `docker-compose.yml`) :
-
-*   **Construire et lancer le conteneur en arrière-plan (Déploiement) :**
-    ```bash
-    docker compose up -d --build
-    ```
-*   **Voir les logs en direct (pour vérifier que tout tourne bien) :**
-    ```bash
-    docker compose logs -f
-    ```
-*   **Arrêter le conteneur (sans supprimer les données) :**
-    ```bash
-    docker compose stop
-    ```
-*   **Détruire le conteneur (pour tout nettoyer) :**
-    ```bash
-    docker compose down
-    ```
-*   **Exécuter une commande Flutter de l'extérieur du conteneur :**
-    Si vous n'êtes pas dans VS Code et souhaitez forcer une mise à jour des paquets :
-    ```bash
-    docker compose exec flutter-workspace flutter pub get
-    ```
-
----
-
-## 💻 4. Comment coder et tester l'application ?
-
-Une fois connecté **dans** le conteneur via VS Code, ouvrez un nouveau terminal intégré (`Ctrl` + `j` ou `` Ctrl + ` ``). C'est un terminal Linux.
-
-*   **Où coder ?** Tout le code source se trouve dans le dossier `lib/`. **Ne codez pas dans le dossier `android/`**.
-*   **Mettre à jour les dépendances :**
-    Si le fichier `pubspec.yaml` a été modifié :
-    ```bash
-    flutter pub get
-    ```
-*   **Tester l'application en direct (Web) :**
-    Pour voir l'application, lancez le serveur web Flutter :
-    ```bash
-    flutter run -d web-server --web-port 8080
-    ```
-    Ouvrez ensuite votre navigateur et allez à l'adresse : **`http://localhost:8080`**.
-
----
-
-## 🌿 5. Règle d'or pour Git (Les Branches)
-
-Pour éviter de casser l'application de l'équipe :
-
-1. Ne travaillez **jamais** directement sur `main` ou `develop`.
-2. Avant de coder, placez-vous sur la branche principale et mettez-vous à jour :
-   ```bash
-   git checkout develop
-   git pull origin develop
-   ```
-3. Créez une branche à votre nom pour votre tâche :
-   ```bash
-   git checkout -b feature/nom-de-la-tache
-   ```
-4. Une fois terminé, "pushez" votre branche et ouvrez une **Pull Request (PR)** vers `develop`.
-
----
-*Bon code à tous ! 💍*
+Créer une branche de travail depuis `develop` à jour. Pousser cette branche et ouvrir une pull request vers `develop` en indiquant la référence du ticket et les vérifications effectuées. Demander une revue à un membre de l’équipe avant la fusion. [Guide de contribution](https://github.com/equipe-mariage-app/application-mobile-mariage/wiki/Contribuer)
