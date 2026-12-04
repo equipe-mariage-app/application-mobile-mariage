@@ -15,5 +15,18 @@
   "catalogueLoading": "Chargement du catalogue",
   "@catalogueLoading": {
     "description": "Libellé accessible de l’indicateur de chargement."
+  },
+  "cataloguePrixParJour": "{prix} par jour",
+  "@cataloguePrixParJour": {
+    "description": "Prix journalier en euros pour une salle.",
+    "placeholders": {
+      "prix": {
+        "type": "double",
+        "format": "simpleCurrency",
+        "optionalParameters": {
+          "name": "EUR"
+        }
+      }
+    }
   }
 }
