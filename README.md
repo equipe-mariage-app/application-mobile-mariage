@@ -1,6 +1,6 @@
 # Sallio
 
-Sallio est une application Flutter de recherche et de réservation de salles événementielles. Le SDK commun de l’équipe est **Flutter 3.44.0 stable avec Dart 3.12.0**.
+Sallio est une application Flutter de recherche et de réservation de salles événementielles. Le SDK commun de l’équipe est **Flutter 3.47.6 stable avec Dart 3.13.5**.
 
 ## Cloner le dépôt
 
@@ -9,10 +9,10 @@ git clone https://github.com/equipe-mariage-app/application-mobile-mariage.git
 cd application-mobile-mariage
 ```
 
-## Android Studio avec le SDK local
+## Android Studio ou IntelliJ IDEA avec le SDK local
 
-1. Installer [Flutter 3.44.0](https://docs.flutter.dev/install/archive) et les plugins Flutter et Dart dans Android Studio.
-2. Ouvrir la racine du projet, qui contient `pubspec.yaml`. Dans **Settings → Languages & Frameworks → Flutter**, sélectionner le dossier du SDK Flutter 3.44.0. Ajouter son dossier `bin` au PATH pour utiliser les commandes ci-dessous.
+1. Installer [Flutter 3.47.6](https://docs.flutter.dev/install/archive) et les plugins Flutter et Dart dans Android Studio ou IntelliJ IDEA. Utiliser Android Studio pour installer le SDK Android et gérer les émulateurs.
+2. Ouvrir la racine du projet, qui contient `pubspec.yaml`. Dans **Settings → Languages & Frameworks → Flutter**, sélectionner le dossier du SDK Flutter 3.47.6. Ajouter son dossier `bin` au PATH pour utiliser les commandes ci-dessous.
 3. Dans **Tools → SDK Manager**, installer Android SDK Platform **API 36**, Android SDK Command-line Tools et **NDK (Side by side) 28.2.13676358**. Vérifier l’environnement et les licences avec `flutter doctor -v`.
 4. Dans **Tools → Device Manager**, démarrer un émulateur ou connecter un téléphone Android. Sélectionner l’appareil puis lancer `lib/main.dart` avec **Run**.
 
@@ -29,9 +29,9 @@ flutter test --no-pub
 
 1. Installer Docker avec Compose, VS Code et l’extension **Dev Containers**.
 2. Démarrer Docker, ouvrir la racine du dépôt dans VS Code et choisir **Dev Containers: Reopen in Container**. Si le conteneur existait avant le changement d’image, choisir **Dev Containers: Rebuild Container**.
-3. Dans le terminal du conteneur, lancer les mêmes commandes Flutter que ci-dessus. Docker Compose fixe l’image par son digest pour conserver exactement le SDK testé.
+3. Dans le terminal du conteneur, lancer les mêmes commandes Flutter que ci-dessus. Docker Compose construit `sallio-flutter:3.47.6` à partir de `.devcontainer/Dockerfile`. Le Dockerfile fixe l’image de base par son digest et installe Flutter 3.47.6.
 
-Pour vérifier depuis un terminal hôte, exécuter toutes les étapes dans le même conteneur afin qu’elles utilisent le même cache de dépendances :
+Pour reconstruire depuis un terminal hôte, lancez `docker compose build flutter-workspace`. Pour vérifier ensuite, exécuter toutes les étapes dans le même conteneur afin qu’elles utilisent le même cache de dépendances :
 
 ```bash
 docker compose run --rm flutter-workspace sh -c 'flutter --version && flutter pub get && flutter analyze --no-pub && flutter test --no-pub'
