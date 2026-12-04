@@ -49,7 +49,7 @@ Ouvrir [localhost:8080](http://localhost:8080). Pour arrêter le service, utilis
 
 ## CI Flutter
 
-Sur chaque pull request vers `develop`, GitHub Actions utilise **Flutter 3.47.6** et vérifie le format Dart, l’analyse statique et les tests. Les résultats se trouvent dans l’onglet **Checks** de la PR. Pour reproduire les contrôles avec le SDK de l’équipe, lancer depuis la racine du dépôt :
+Sur chaque pull request vers `develop` ou `main`, GitHub Actions utilise **Flutter 3.47.6** et vérifie le format Dart, l’analyse statique et les tests. Les résultats se trouvent dans l’onglet **Checks** de la PR. Pour reproduire les contrôles avec le SDK de l’équipe, lancer depuis la racine du dépôt :
 
 ```bash
 flutter pub get
