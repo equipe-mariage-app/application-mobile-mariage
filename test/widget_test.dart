@@ -1,30 +1,37 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:application_mobile_mariage/app/sallio_app.dart';
+import 'package:application_mobile_mariage/features/catalogue/data/faux_catalogue_repository.dart';
+import 'package:application_mobile_mariage/features/catalogue/domain/salle.dart';
+import 'package:application_mobile_mariage/features/catalogue/presentation/catalogue_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:application_mobile_mariage/main.dart';
-
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('ouvre le catalogue public avec un repository injecté', (
+    tester,
+  ) async {
+    final repository = FauxCatalogueRepository(
+      salles: [
+        const Salle(
+          id: 'test',
+          nom: 'Salle du test',
+          ville: 'Bruxelles',
+          description: 'Une salle injectée par le test.',
+          capacite: 20,
+          prixJournalierEnCentimes: 10000,
+        ),
+      ],
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [catalogueRepositoryProvider.overrideWithValue(repository)],
+        child: const SallioApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Catalogue Sallio'), findsOneWidget);
+    expect(find.text('Salle du test'), findsOneWidget);
+    expect(find.text('Le Jardin des Fêtes'), findsNothing);
   });
 }
