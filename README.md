@@ -47,6 +47,19 @@ docker compose exec flutter-workspace flutter run -d web-server --web-hostname 0
 
 Ouvrir [localhost:8080](http://localhost:8080). Pour arrêter le service, utiliser `docker compose stop flutter-workspace`.
 
+## CI Flutter
+
+Sur chaque pull request vers `develop`, GitHub Actions utilise **Flutter 3.47.6** et vérifie le format Dart, l’analyse statique et les tests. Les résultats se trouvent dans l’onglet **Checks** de la PR. Pour reproduire les contrôles avec le SDK de l’équipe, lancer depuis la racine du dépôt :
+
+```bash
+flutter pub get
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze --no-pub
+flutter test --no-pub
+```
+
+Pour la recette du [ticket #32](https://github.com/equipe-mariage-app/application-mobile-mariage/issues/32), relever sur une PR de validation les liens vers l’exécution qui échoue sur un test, puis vers celle qui réussit après correction. La PR doit repasser au vert avant la fusion.
+
 ## Contribuer
 
 Créer une branche de travail depuis `develop` à jour. Pousser cette branche et ouvrir une pull request vers `develop` en indiquant la référence du ticket et les vérifications effectuées. Demander une revue à un membre de l’équipe avant la fusion. [Guide de contribution](https://github.com/equipe-mariage-app/application-mobile-mariage/wiki/Contribuer)
