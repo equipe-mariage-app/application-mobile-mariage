@@ -48,6 +48,38 @@ Future<void> _ouvrirCatalogue(
 }
 
 void main() {
+  testWidgets('affiche le prix en euros selon la langue du téléphone', (
+    tester,
+  ) async {
+    const salle = Salle(
+      id: 'tarif',
+      nom: 'Salle de test',
+      ville: 'Bruxelles',
+      description: 'Un tarif qui comporte des centimes.',
+      capacite: 20,
+      prixJournalierEnCentimes: 123450,
+    );
+    final repository = FauxCatalogueRepository(salles: [salle]);
+
+    await _ouvrirCatalogue(tester, repository);
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining(RegExp(r'^1\s234,50\s€ par jour$')),
+      findsOneWidget,
+    );
+
+    await _ouvrirCatalogue(
+      tester,
+      repository,
+      locale: const Locale('nl', 'BE'),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining(RegExp(r'^€\s*1\.234,50 per dag$')),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('affiche le catalogue vide en néerlandais', (tester) async {
     await _ouvrirCatalogue(
       tester,

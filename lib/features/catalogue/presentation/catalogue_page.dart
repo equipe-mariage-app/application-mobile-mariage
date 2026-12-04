@@ -39,7 +39,18 @@ class CataloguePage extends ConsumerWidget {
               final salle = salles[index];
               return ListTile(
                 title: Text(salle.nom),
-                subtitle: Text(salle.ville),
+                isThreeLine: true,
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(salle.ville),
+                    Text(
+                      textes.cataloguePrixParJour(
+                        salle.prixJournalierEnCentimes / 100,
+                      ),
+                    ),
+                  ],
+                ),
               );
             },
           );
