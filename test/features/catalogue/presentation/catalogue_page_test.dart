@@ -1,0 +1,107 @@
+import 'dart:async';
+
+import 'package:application_mobile_mariage/features/catalogue/data/faux_catalogue_repository.dart';
+import 'package:application_mobile_mariage/features/catalogue/domain/catalogue_repository.dart';
+import 'package:application_mobile_mariage/features/catalogue/domain/salle.dart';
+import 'package:application_mobile_mariage/features/catalogue/presentation/catalogue_page.dart';
+import 'package:application_mobile_mariage/features/catalogue/presentation/catalogue_providers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+class _RepositoryDeTest implements CatalogueRepository {
+  _RepositoryDeTest(this.charger);
+
+  final Future<List<Salle>> Function() charger;
+
+  @override
+  Future<List<Salle>> listerSallesPubliees() => charger();
+
+  @override
+  Future<Salle?> trouverSallePubliee(String id) async => null;
+}
+
+Future<void> _ouvrirCatalogue(
+  WidgetTester tester,
+  CatalogueRepository repository, {
+  double tailleTexte = 1,
+}) {
+  return tester.pumpWidget(
+    ProviderScope(
+      overrides: [catalogueRepositoryProvider.overrideWithValue(repository)],
+      child: MaterialApp(
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(tailleTexte)),
+          child: child!,
+        ),
+        home: const CataloguePage(),
+      ),
+    ),
+  );
+}
+
+void main() {
+  testWidgets('affiche le chargement puis une liste vide', (tester) async {
+    final lecture = Completer<List<Salle>>();
+    await _ouvrirCatalogue(tester, _RepositoryDeTest(() => lecture.future));
+
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.text('Aucune salle publiée'), findsNothing);
+
+    lecture.complete(const []);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.text('Aucune salle publiée'), findsOneWidget);
+  });
+
+  testWidgets('affiche une erreur et recharge via Réessayer', (tester) async {
+    final premiereLecture = Completer<List<Salle>>();
+    final secondeLecture = Completer<List<Salle>>();
+    var tentatives = 0;
+    final repository = _RepositoryDeTest(
+      () => tentatives++ == 0 ? premiereLecture.future : secondeLecture.future,
+    );
+    await _ouvrirCatalogue(tester, repository);
+
+    premiereLecture.completeError(const LectureCatalogueException());
+    await tester.pumpAndSettle();
+
+    final reessayer = find.widgetWithText(
+      TextButton,
+      'Impossible de charger le catalogue. Réessayer',
+    );
+    expect(reessayer, findsOneWidget);
+    expect(tentatives, 1);
+
+    await tester.tap(reessayer);
+    await tester.pump();
+    expect(tentatives, 2);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+    secondeLecture.complete(FauxCatalogueRepository.sallesDeDemonstration);
+    await tester.pumpAndSettle();
+    expect(reessayer, findsNothing);
+    expect(find.text('Le Jardin des Fêtes'), findsOneWidget);
+  });
+
+  testWidgets('affiche les noms et villes avec le texte agrandi', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(360, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await _ouvrirCatalogue(tester, FauxCatalogueRepository(), tailleTexte: 2);
+    await tester.pumpAndSettle();
+
+    final salle = find.text('Le Jardin des Fêtes');
+    expect(salle, findsOneWidget);
+    expect(find.text('Liège'), findsOneWidget);
+    expect(find.text('L’Atelier des Événements'), findsOneWidget);
+    expect(find.text('Namur'), findsOneWidget);
+    expect(MediaQuery.textScalerOf(tester.element(salle)).scale(10), 20);
+    expect(tester.takeException(), isNull);
+  });
+}
