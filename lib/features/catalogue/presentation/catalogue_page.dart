@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../l10n/generated/app_localizations.dart';
 import 'catalogue_view_model.dart';
 
 class CataloguePage extends ConsumerWidget {
@@ -9,22 +10,27 @@ class CataloguePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final salles = ref.watch(catalogueViewModelProvider);
+    final textes = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Catalogue Sallio')),
+      appBar: AppBar(title: Text(textes.catalogueTitle)),
       body: salles.when(
         skipLoadingOnRefresh: false,
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => Center(
+          child: CircularProgressIndicator(
+            semanticsLabel: textes.catalogueLoading,
+          ),
+        ),
         error: (error, stackTrace) => Center(
           child: TextButton(
             onPressed: () =>
                 ref.read(catalogueViewModelProvider.notifier).reessayer(),
-            child: const Text('Impossible de charger le catalogue. Réessayer'),
+            child: Text(textes.catalogueLoadError),
           ),
         ),
         data: (salles) {
           if (salles.isEmpty) {
-            return const Center(child: Text('Aucune salle publiée'));
+            return Center(child: Text(textes.catalogueEmpty));
           }
 
           return ListView.builder(

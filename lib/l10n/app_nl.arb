@@ -1,0 +1,7 @@
+{
+  "@@locale": "nl",
+  "catalogueTitle": "Sallio-catalogus",
+  "catalogueEmpty": "Geen zalen gepubliceerd",
+  "catalogueLoadError": "Kan de catalogus niet laden. Opnieuw proberen",
+  "catalogueLoading": "Catalogus laden"
+}

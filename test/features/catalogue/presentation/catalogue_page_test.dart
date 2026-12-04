@@ -5,6 +5,7 @@ import 'package:application_mobile_mariage/features/catalogue/domain/catalogue_r
 import 'package:application_mobile_mariage/features/catalogue/domain/salle.dart';
 import 'package:application_mobile_mariage/features/catalogue/presentation/catalogue_page.dart';
 import 'package:application_mobile_mariage/features/catalogue/presentation/catalogue_providers.dart';
+import 'package:application_mobile_mariage/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,11 +26,15 @@ Future<void> _ouvrirCatalogue(
   WidgetTester tester,
   CatalogueRepository repository, {
   double tailleTexte = 1,
+  Locale locale = const Locale('fr'),
 }) {
   return tester.pumpWidget(
     ProviderScope(
       overrides: [catalogueRepositoryProvider.overrideWithValue(repository)],
       child: MaterialApp(
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(
             context,
@@ -43,6 +48,19 @@ Future<void> _ouvrirCatalogue(
 }
 
 void main() {
+  testWidgets('affiche le catalogue vide en néerlandais', (tester) async {
+    await _ouvrirCatalogue(
+      tester,
+      FauxCatalogueRepository(salles: const []),
+      locale: const Locale('nl', 'BE'),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sallio-catalogus'), findsOneWidget);
+    expect(find.text('Geen zalen gepubliceerd'), findsOneWidget);
+    expect(find.text('Aucune salle publiée'), findsNothing);
+  });
+
   testWidgets('affiche le chargement puis une liste vide', (tester) async {
     final lecture = Completer<List<Salle>>();
     await _ouvrirCatalogue(tester, _RepositoryDeTest(() => lecture.future));
