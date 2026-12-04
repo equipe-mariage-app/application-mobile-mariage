@@ -1,22 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'catalogue_providers.dart';
+import 'catalogue_view_model.dart';
 
 class CataloguePage extends ConsumerWidget {
   const CataloguePage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final salles = ref.watch(sallesPublieesProvider);
+    final salles = ref.watch(catalogueViewModelProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Catalogue Sallio')),
       body: salles.when(
+        skipLoadingOnRefresh: false,
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => Center(
           child: TextButton(
-            onPressed: () => ref.invalidate(sallesPublieesProvider),
+            onPressed: () =>
+                ref.read(catalogueViewModelProvider.notifier).reessayer(),
             child: const Text('Impossible de charger le catalogue. Réessayer'),
           ),
         ),
