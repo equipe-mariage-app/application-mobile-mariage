@@ -30,7 +30,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Catalogue Sallio'), findsOneWidget);
+    expect(find.text('Sallio catalogue'), findsOneWidget);
     expect(find.text('Salle du test'), findsOneWidget);
     expect(find.text('Le Jardin des Fêtes'), findsNothing);
   });
