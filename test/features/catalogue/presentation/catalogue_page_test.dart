@@ -5,6 +5,7 @@ import 'package:application_mobile_mariage/features/catalogue/domain/catalogue_r
 import 'package:application_mobile_mariage/features/catalogue/domain/salle.dart';
 import 'package:application_mobile_mariage/features/catalogue/presentation/catalogue_page.dart';
 import 'package:application_mobile_mariage/features/catalogue/presentation/catalogue_providers.dart';
+import 'package:application_mobile_mariage/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,11 +26,15 @@ Future<void> _ouvrirCatalogue(
   WidgetTester tester,
   CatalogueRepository repository, {
   double tailleTexte = 1,
+  Locale locale = const Locale('fr'),
 }) {
   return tester.pumpWidget(
     ProviderScope(
       overrides: [catalogueRepositoryProvider.overrideWithValue(repository)],
       child: MaterialApp(
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(
             context,
@@ -43,6 +48,51 @@ Future<void> _ouvrirCatalogue(
 }
 
 void main() {
+  testWidgets('affiche le prix en euros selon la langue du téléphone', (
+    tester,
+  ) async {
+    const salle = Salle(
+      id: 'tarif',
+      nom: 'Salle de test',
+      ville: 'Bruxelles',
+      description: 'Un tarif qui comporte des centimes.',
+      capacite: 20,
+      prixJournalierEnCentimes: 123450,
+    );
+    final repository = FauxCatalogueRepository(salles: [salle]);
+
+    await _ouvrirCatalogue(tester, repository);
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining(RegExp(r'^1\s234,50\s€ par jour$')),
+      findsOneWidget,
+    );
+
+    await _ouvrirCatalogue(
+      tester,
+      repository,
+      locale: const Locale('nl', 'BE'),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining(RegExp(r'^€\s*1\.234,50 per dag$')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('affiche le catalogue vide en néerlandais', (tester) async {
+    await _ouvrirCatalogue(
+      tester,
+      FauxCatalogueRepository(salles: const []),
+      locale: const Locale('nl', 'BE'),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sallio-catalogus'), findsOneWidget);
+    expect(find.text('Geen zalen gepubliceerd'), findsOneWidget);
+    expect(find.text('Aucune salle publiée'), findsNothing);
+  });
+
   testWidgets('affiche le chargement puis une liste vide', (tester) async {
     final lecture = Completer<List<Salle>>();
     await _ouvrirCatalogue(tester, _RepositoryDeTest(() => lecture.future));
