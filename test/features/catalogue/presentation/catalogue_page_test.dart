@@ -177,4 +177,111 @@ void main() {
     // Vérifie qu'aucune erreur Flutter n'a été produite.
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('combine la recherche et les filtres par type evenement', (
+    tester,
+  ) async {
+    // Deux salles fictives pour ce test.
+    const salles = [
+      Salle(
+        id: 'salle-demo-1',
+        nom: 'Jardin des Fêtes',
+        ville: 'Liège',
+        description: 'Salle avec jardin',
+        capacite: 120,
+        prixJournalierEnCentimes: 95000,
+      ),
+      Salle(
+        id: 'salle-demo-2',
+        nom: 'Atelier des Événements',
+        ville: 'Namur',
+        description: 'Espace pour séminaires',
+        capacite: 40,
+        prixJournalierEnCentimes: 45000,
+      ),
+    ];
+
+    await _ouvrirCatalogue(tester, FauxCatalogueRepository(salles: salles));
+    await tester.pumpAndSettle();
+
+    // Sélectionne le filtre Mariage.
+    await tester.tap(find.text('Mariage'));
+    await tester.pumpAndSettle();
+
+    // Seule la salle adaptée au mariage reste affichée.
+    expect(find.text('Jardin des Fêtes'), findsOneWidget);
+    expect(find.text('Atelier des Événements'), findsNothing);
+
+    // Combine Mariage avec une recherche sur Namur.
+    await tester.enterText(find.byType(TextField), 'Namur');
+    await tester.pumpAndSettle();
+
+    // Aucun résultat ne correspond aux deux critères.
+    expect(find.text('Aucune salle trouvée'), findsOneWidget);
+
+    // Sélectionne Tous : la recherche sur Namur reste active.
+    await tester.tap(find.text('Tous'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Atelier des Événements'), findsOneWidget);
+    expect(find.text('Jardin des Fêtes'), findsNothing);
+  });
+
+  testWidgets('filtre les salles par ville et par type evenement', (
+    tester,
+  ) async {
+    // Deux salles fictives pour ce test.
+    const salles = [
+      Salle(
+        id: 'salle-demo-1',
+        nom: 'Le Jardin des Fêtes',
+        ville: 'Liège',
+        description: 'Salle avec jardin',
+        capacite: 120,
+        prixJournalierEnCentimes: 95000,
+      ),
+      Salle(
+        id: 'salle-demo-2',
+        nom: 'L’Atelier des Événements',
+        ville: 'Namur',
+        description: 'Espace pour séminaires',
+        capacite: 40,
+        prixJournalierEnCentimes: 45000,
+      ),
+    ];
+
+    await _ouvrirCatalogue(tester, FauxCatalogueRepository(salles: salles));
+    await tester.pumpAndSettle();
+
+    // Vérifie la présence du menu des villes.
+    final menuVille = find.byType(DropdownButtonFormField<String>);
+
+    expect(menuVille, findsOneWidget);
+
+    // Ouvre le menu et sélectionne Namur.
+    await tester.tap(menuVille);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Namur').last);
+    await tester.pumpAndSettle();
+
+    // Seule la salle de Namur doit rester.
+    expect(find.text('L’Atelier des Événements'), findsOneWidget);
+    expect(find.text('Le Jardin des Fêtes'), findsNothing);
+
+    // Combine Namur avec le filtre Mariage.
+    await tester.tap(find.text('Mariage'));
+    await tester.pumpAndSettle();
+
+    // La salle de Namur n'accepte pas
+    // les mariages dans nos données fictives.
+    expect(find.text('Aucune salle trouvée'), findsOneWidget);
+
+    // En sélectionnant Tous, la salle
+    // de Namur doit réapparaître.
+    await tester.tap(find.text('Tous'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('L’Atelier des Événements'), findsOneWidget);
+  });
 }
