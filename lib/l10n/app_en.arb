@@ -1,0 +1,8 @@
+{
+  "@@locale": "en",
+  "catalogueTitle": "Sallio catalogue",
+  "catalogueEmpty": "No published venues",
+  "catalogueLoadError": "Couldn't load the catalogue. Try again",
+  "catalogueLoading": "Loading the catalogue",
+  "cataloguePrixParJour": "{prix} per day"
+}
