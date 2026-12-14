@@ -1,30 +1,22 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:application_mobile_mariage/core/widgets/sallio_state_views.dart';
+
 void main() {
   // Test 1 : état de chargement
   testWidgets('Affiche le chargement', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(
-          body: SallioLoadingView(
-            message: 'Chargement des salles...',
-          ),
+          body: SallioLoadingView(message: 'Chargement des salles...'),
         ),
       ),
     );
 
-    expect(
-      find.byType(CircularProgressIndicator),
-      findsOneWidget,
-    );
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
 
-    expect(
-      find.text('Chargement des salles...'),
-      findsOneWidget,
-    );
+    expect(find.text('Chargement des salles...'), findsOneWidget);
   });
 
   // Test 2 : aucune salle trouvée
@@ -40,15 +32,9 @@ void main() {
       ),
     );
 
-    expect(
-      find.text('Aucune salle trouvée'),
-      findsOneWidget,
-    );
+    expect(find.text('Aucune salle trouvée'), findsOneWidget);
 
-    expect(
-      find.text('Modifie tes filtres.'),
-      findsOneWidget,
-    );
+    expect(find.text('Modifie tes filtres.'), findsOneWidget);
   });
 
   // Test 3 : bouton Réessayer
@@ -68,10 +54,7 @@ void main() {
       ),
     );
 
-    expect(
-      find.text('Erreur de chargement'),
-      findsOneWidget,
-    );
+    expect(find.text('Erreur de chargement'), findsOneWidget);
 
     await tester.tap(find.text('Réessayer'));
 

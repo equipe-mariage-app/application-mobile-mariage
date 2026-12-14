@@ -4,10 +4,7 @@ import 'package:flutter/material.dart';
 class SallioLoadingView extends StatelessWidget {
   final String message;
 
-  const SallioLoadingView({
-    super.key,
-    this.message = 'Chargement en cours...',
-  });
+  const SallioLoadingView({super.key, this.message = 'Chargement en cours...'});
 
   @override
   Widget build(BuildContext context) {
@@ -15,9 +12,7 @@ class SallioLoadingView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          CircularProgressIndicator(
-            semanticsLabel: message,
-          ),
+          CircularProgressIndicator(semanticsLabel: message),
           const SizedBox(height: 16),
           Text(message),
         ],
@@ -45,10 +40,7 @@ class SallioEmptyView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.search_off,
-              size: 56,
-            ),
+            const Icon(Icons.search_off, size: 56),
             const SizedBox(height: 16),
             Text(
               title,
@@ -56,10 +48,7 @@ class SallioEmptyView extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-            ),
+            Text(message, textAlign: TextAlign.center),
           ],
         ),
       ),
@@ -92,10 +81,7 @@ class SallioErrorView extends StatelessWidget {
               color: Theme.of(context).colorScheme.error,
             ),
             const SizedBox(height: 16),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-            ),
+            Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 20),
             FilledButton.icon(
               onPressed: onRetry,

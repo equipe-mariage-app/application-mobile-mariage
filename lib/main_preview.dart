@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'core/theme/sallio_theme.dart';
@@ -30,8 +29,7 @@ class SallioPreviewScreen extends StatefulWidget {
   const SallioPreviewScreen({super.key});
 
   @override
-  State<SallioPreviewScreen> createState() =>
-      _SallioPreviewScreenState();
+  State<SallioPreviewScreen> createState() => _SallioPreviewScreenState();
 }
 
 class _SallioPreviewScreenState extends State<SallioPreviewScreen> {
@@ -58,31 +56,17 @@ class _SallioPreviewScreenState extends State<SallioPreviewScreen> {
               });
             },
             itemBuilder: (context) => const [
-              PopupMenuItem(
-                value: 'catalogue',
-                child: Text('Catalogue'),
-              ),
-              PopupMenuItem(
-                value: 'chargement',
-                child: Text('Chargement'),
-              ),
-              PopupMenuItem(
-                value: 'vide',
-                child: Text('Liste vide'),
-              ),
-              PopupMenuItem(
-                value: 'erreur',
-                child: Text('Erreur'),
-              ),
+              PopupMenuItem(value: 'catalogue', child: Text('Catalogue')),
+              PopupMenuItem(value: 'chargement', child: Text('Chargement')),
+              PopupMenuItem(value: 'vide', child: Text('Liste vide')),
+              PopupMenuItem(value: 'erreur', child: Text('Erreur')),
             ],
           ),
         ],
       ),
 
       // Contenu de l'onglet sélectionné.
-      body: SafeArea(
-        child: _buildCurrentPage(),
-      ),
+      body: SafeArea(child: _buildCurrentPage()),
 
       // Barre de navigation réutilisable.
       bottomNavigationBar: SallioBottomNavigation(
@@ -106,9 +90,7 @@ class _SallioPreviewScreenState extends State<SallioPreviewScreen> {
     if (_selectedTab == SallioTab.explorer) {
       switch (_demoState) {
         case 'chargement':
-          return const SallioLoadingView(
-            message: 'Chargement des salles...',
-          );
+          return const SallioLoadingView(message: 'Chargement des salles...');
 
         case 'vide':
           return const SallioEmptyView(
@@ -125,9 +107,7 @@ class _SallioPreviewScreenState extends State<SallioPreviewScreen> {
               });
 
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Nouvelle tentative simulée'),
-                ),
+                const SnackBar(content: Text('Nouvelle tentative simulée')),
               );
             },
           );
@@ -159,9 +139,7 @@ class _SallioPreviewScreenState extends State<SallioPreviewScreen> {
               capacity: 150,
               onTap: () {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Salle sélectionnée'),
-                  ),
+                  const SnackBar(content: Text('Salle sélectionnée')),
                 );
               },
             ),
@@ -178,10 +156,7 @@ class _SallioPreviewScreenState extends State<SallioPreviewScreen> {
 
       case SallioTab.profil:
         return const Center(
-          child: Text(
-            'Mon profil Sallio',
-            textAlign: TextAlign.center,
-          ),
+          child: Text('Mon profil Sallio', textAlign: TextAlign.center),
         );
     }
   }
