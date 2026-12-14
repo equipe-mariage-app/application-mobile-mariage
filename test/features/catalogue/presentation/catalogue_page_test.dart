@@ -146,12 +146,35 @@ void main() {
     await _ouvrirCatalogue(tester, FauxCatalogueRepository(), tailleTexte: 2);
     await tester.pumpAndSettle();
 
-    final salle = find.text('Le Jardin des Fêtes');
-    expect(salle, findsOneWidget);
+    // Vérifie la première salle.
+    final premiereSalle = find.text('Le Jardin des Fêtes');
+
+    expect(premiereSalle, findsOneWidget);
     expect(find.text('Liège'), findsOneWidget);
+
+    // Vérifie que le texte est agrandi à 200 %.
+    expect(
+      MediaQuery.textScalerOf(tester.element(premiereSalle)).scale(10),
+      20,
+    );
+
+    // Fait défiler le catalogue jusqu'à la deuxième salle.
+    await tester.scrollUntilVisible(
+      find.text('L’Atelier des Événements'),
+      200,
+      scrollable: find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(Scrollable),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    // Vérifie la deuxième salle après le défilement.
     expect(find.text('L’Atelier des Événements'), findsOneWidget);
     expect(find.text('Namur'), findsOneWidget);
-    expect(MediaQuery.textScalerOf(tester.element(salle)).scale(10), 20);
+
+    // Vérifie qu'aucune erreur Flutter n'a été produite.
     expect(tester.takeException(), isNull);
   });
 }
