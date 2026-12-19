@@ -69,7 +69,7 @@ class SallioErrorView extends StatelessWidget {
     required this.retryLabel,
     required this.onRetry,
   });
-  
+
   @override
   Widget build(BuildContext context) {
     return Center(
