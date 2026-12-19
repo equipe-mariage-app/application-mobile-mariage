@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
-// 1. Etat de chargement
+// 1. État de chargement
 class SallioLoadingView extends StatelessWidget {
+  // Texte traduit fourni par l'écran.
   final String message;
 
-  const SallioLoadingView({super.key, this.message = 'Chargement en cours...'});
+  const SallioLoadingView({super.key, required this.message});
 
   @override
   Widget build(BuildContext context) {
@@ -14,14 +15,14 @@ class SallioLoadingView extends StatelessWidget {
         children: [
           CircularProgressIndicator(semanticsLabel: message),
           const SizedBox(height: 16),
-          Text(message),
+          Text(message, textAlign: TextAlign.center),
         ],
       ),
     );
   }
 }
 
-// 2. Etat vide
+// 2. État vide
 class SallioEmptyView extends StatelessWidget {
   final String title;
   final String message;
@@ -56,17 +57,19 @@ class SallioEmptyView extends StatelessWidget {
   }
 }
 
-// 3. Etat d'erreur
+// 3. État d'erreur
 class SallioErrorView extends StatelessWidget {
   final String message;
+  final String retryLabel;
   final VoidCallback onRetry;
 
   const SallioErrorView({
     super.key,
     required this.message,
+    required this.retryLabel,
     required this.onRetry,
   });
-
+  
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -86,7 +89,7 @@ class SallioErrorView extends StatelessWidget {
             FilledButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh),
-              label: const Text('Réessayer'),
+              label: Text(retryLabel),
             ),
           ],
         ),

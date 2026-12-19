@@ -70,6 +70,10 @@ class _SallioPreviewScreenState extends State<SallioPreviewScreen> {
 
       // Barre de navigation réutilisable.
       bottomNavigationBar: SallioBottomNavigation(
+        explorerLabel: 'Explorer',
+        mesSallesLabel: 'Mes salles',
+        profilLabel: 'Profil',
+
         selectedTab: _selectedTab,
 
         // Rôle propriétaire simulé pour la démonstration.
@@ -101,6 +105,7 @@ class _SallioPreviewScreenState extends State<SallioPreviewScreen> {
         case 'erreur':
           return SallioErrorView(
             message: 'Impossible de charger les salles.',
+            retryLabel: 'Réessayer',
             onRetry: () {
               setState(() {
                 _demoState = 'catalogue';
