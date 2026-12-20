@@ -8,6 +8,12 @@ class SallioVenueCard extends StatelessWidget {
   final String? imageUrl;
   final VoidCallback onTap;
 
+  // Textes fournis par l'écran qui utilise la carte.
+  final String? priceLabel;
+  final String? capacityLabel;
+  final String? imageSemanticLabel;
+  final String? unavailableImageLabel;
+
   const SallioVenueCard({
     super.key,
     required this.name,
@@ -16,6 +22,10 @@ class SallioVenueCard extends StatelessWidget {
     required this.onTap,
     this.capacity,
     this.imageUrl,
+    this.priceLabel,
+    this.capacityLabel,
+    this.imageSemanticLabel,
+    this.unavailableImageLabel,
   });
 
   @override
@@ -30,7 +40,7 @@ class SallioVenueCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Photo de la salle
+            // Photo ou image de remplacement.
             AspectRatio(
               aspectRatio: 16 / 9,
               child: imageUrl == null || imageUrl!.isEmpty
@@ -38,7 +48,7 @@ class SallioVenueCard extends StatelessWidget {
                   : Image.network(
                       imageUrl!,
                       fit: BoxFit.cover,
-                      semanticLabel: 'Photo de $name',
+                      semanticLabel: imageSemanticLabel ?? name,
                       errorBuilder: (_, _, _) => _placeholder(),
                     ),
             ),
@@ -48,10 +58,12 @@ class SallioVenueCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Nom de la salle.
                   Text(name, style: theme.textTheme.titleLarge),
 
                   const SizedBox(height: 8),
 
+                  // Ville.
                   Row(
                     children: [
                       const Icon(Icons.location_on_outlined),
@@ -60,23 +72,29 @@ class SallioVenueCard extends StatelessWidget {
                     ],
                   ),
 
+                  // Capacité.
                   if (capacity != null) ...[
                     const SizedBox(height: 8),
                     Row(
                       children: [
                         const Icon(Icons.people_outline),
                         const SizedBox(width: 6),
-                        Expanded(child: Text('$capacity personnes')),
+                        Expanded(
+                          child: Text(capacityLabel ?? capacity.toString()),
+                        ),
                       ],
                     ),
                   ],
 
                   const SizedBox(height: 12),
 
+                  // Prix.
                   Text(
-                    '${pricePerDay.toStringAsFixed(0)} € / jour',
+                    priceLabel ?? pricePerDay.toStringAsFixed(0),
                     style: theme.textTheme.titleMedium?.copyWith(
-                      color: theme.colorScheme.secondary,
+                      // Orange foncé conforme au contraste AA
+                      // sur fond blanc.
+                      color: const Color(0xFFB84A00),
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -89,14 +107,15 @@ class SallioVenueCard extends StatelessWidget {
     );
   }
 
+  // Image affichée lorsqu'aucune photo n'est disponible.
   Widget _placeholder() {
     return Container(
       color: const Color(0xFFE9EDF2),
       alignment: Alignment.center,
-      child: const Icon(
+      child: Icon(
         Icons.image_outlined,
         size: 48,
-        semanticLabel: 'Photo indisponible',
+        semanticLabel: unavailableImageLabel,
       ),
     );
   }

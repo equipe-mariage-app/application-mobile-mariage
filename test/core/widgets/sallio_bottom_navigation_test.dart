@@ -9,6 +9,9 @@ void main() {
       MaterialApp(
         home: Scaffold(
           bottomNavigationBar: SallioBottomNavigation(
+            explorerLabel: 'Explorer',
+            mesSallesLabel: 'Mes salles',
+            profilLabel: 'Profil',
             selectedTab: SallioTab.explorer,
             onTabSelected: (_) {},
           ),
@@ -26,6 +29,9 @@ void main() {
       MaterialApp(
         home: Scaffold(
           bottomNavigationBar: SallioBottomNavigation(
+            explorerLabel: 'Explorer',
+            mesSallesLabel: 'Mes salles',
+            profilLabel: 'Profil',
             selectedTab: SallioTab.explorer,
             isOwner: true,
             onTabSelected: (_) {},
@@ -46,6 +52,9 @@ void main() {
       MaterialApp(
         home: Scaffold(
           bottomNavigationBar: SallioBottomNavigation(
+            explorerLabel: 'Explorer',
+            mesSallesLabel: 'Mes salles',
+            profilLabel: 'Profil',
             selectedTab: SallioTab.explorer,
             onTabSelected: (tab) {
               selectedTab = tab;

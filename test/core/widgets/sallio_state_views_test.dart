@@ -46,6 +46,7 @@ void main() {
         home: Scaffold(
           body: SallioErrorView(
             message: 'Erreur de chargement',
+            retryLabel: 'Réessayer',
             onRetry: () {
               retryCount++;
             },
