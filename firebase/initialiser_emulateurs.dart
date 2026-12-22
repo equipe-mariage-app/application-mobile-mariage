@@ -1,10 +1,3 @@
-// Remplit les émulateurs Firebase avec des données de démonstration.
-//
-// Prérequis : `firebase emulators:start` tourne dans un autre terminal.
-// Lancement : dart run firebase/seed_demo.dart
-//
-// Les mots de passe ci-dessous sont factices : ils n'existent que dans
-// les émulateurs locaux (projet demo-sallio), jamais sur un vrai Firebase.
 import 'dart:convert';
 import 'dart:io';
 
@@ -13,7 +6,7 @@ const authHote = 'http://127.0.0.1:9099';
 const firestoreHote = 'http://127.0.0.1:8180';
 const motDePasseDemo = 'demo1234';
 
-// --- Les données de démonstration -----------------------------------------
+// --- Les données fictif -----------------------------------------
 
 const proprietaires = [
   (id: 'proprio-liege', email: 'proprio.liege@sallio.test', nom: 'Propriétaire Liège'),
@@ -59,7 +52,7 @@ const salles = <String, Map<String, Object>>{
   },
 };
 
-// --- Le programme -----------------------------------------------------------
+// ---programme -----------------------------------------------------------
 
 final _client = HttpClient();
 
@@ -113,7 +106,6 @@ Future<void> main() async {
   }
 }
 
-/// Écrit un document Firestore (le crée ou le remplace).
 Future<void> _ecrireDocument(String chemin, Map<String, Object> champs) {
   return _requete(
     'PATCH',
@@ -126,7 +118,6 @@ Future<void> _ecrireDocument(String chemin, Map<String, Object> champs) {
   );
 }
 
-/// Firestore veut le type de chaque valeur : {"stringValue": "Liège"}, etc.
 Map<String, Object> _versFirestore(Object valeur) => switch (valeur) {
   String texte => {'stringValue': texte},
   bool oui => {'booleanValue': oui},
@@ -134,10 +125,9 @@ Map<String, Object> _versFirestore(Object valeur) => switch (valeur) {
   _ => throw ArgumentError('Type non géré : $valeur'),
 };
 
-/// Envoie une requête HTTP aux émulateurs, en mode administrateur.
+
 Future<void> _requete(String methode, String url, {Map<String, Object>? corps}) async {
   final requete = await _client.openUrl(methode, Uri.parse(url));
-  // « Bearer owner » = passe administrateur, accepté UNIQUEMENT par les émulateurs.
   requete.headers.set(HttpHeaders.authorizationHeader, 'Bearer owner');
   if (corps != null) {
     requete.headers.contentType = ContentType.json;
