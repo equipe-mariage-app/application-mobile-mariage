@@ -88,7 +88,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Sallio-catalogus'), findsOneWidget);
+    expect(find.text('Villes phares'), findsOneWidget);
     expect(find.text('Geen zalen gepubliceerd'), findsOneWidget);
     expect(find.text('Aucune salle publiée'), findsNothing);
   });
@@ -119,10 +119,7 @@ void main() {
     premiereLecture.completeError(const LectureCatalogueException());
     await tester.pumpAndSettle();
 
-    final reessayer = find.widgetWithText(
-      TextButton,
-      'Impossible de charger le catalogue. Réessayer',
-    );
+    final reessayer = find.widgetWithText(FilledButton, 'Réessayer');
     expect(reessayer, findsOneWidget);
     expect(tentatives, 1);
 
@@ -140,39 +137,71 @@ void main() {
   testWidgets('affiche les noms et villes avec le texte agrandi', (
     tester,
   ) async {
+    // Simule un petit écran de téléphone.
     await tester.binding.setSurfaceSize(const Size(360, 640));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
+    // Affiche le catalogue avec un texte agrandi à 200 %.
     await _ouvrirCatalogue(tester, FauxCatalogueRepository(), tailleTexte: 2);
     await tester.pumpAndSettle();
 
-    // Vérifie la première salle.
+    // Le nouveau catalogue utilise CustomScrollView.
+    final defilement = find.byWidgetPredicate(
+      (widget) =>
+          widget is Scrollable &&
+          widget.axisDirection == AxisDirection.down &&
+          widget.physics is AlwaysScrollableScrollPhysics,
+    );
+
+    expect(defilement, findsOneWidget);
+
+    // La première carte peut se trouver sous les filtres
+    // et les villes phares : on fait défiler pour l'afficher.
     final premiereSalle = find.text('Le Jardin des Fêtes');
 
-    expect(premiereSalle, findsOneWidget);
-    expect(find.text('Liège'), findsOneWidget);
+    await tester.scrollUntilVisible(premiereSalle, 150, scrollable: defilement);
 
-    // Vérifie que le texte est agrandi à 200 %.
+    await tester.pumpAndSettle();
+
+    // Vérifie le nom de la première salle.
+    expect(premiereSalle, findsOneWidget);
+
+    // Vérifie la ville dans la carte de cette salle.
+    final premiereCarte = find.ancestor(
+      of: premiereSalle,
+      matching: find.byType(Card),
+    );
+
+    expect(
+      find.descendant(of: premiereCarte, matching: find.text('Liège')),
+      findsOneWidget,
+    );
+
+    // Vérifie que le texte est réellement agrandi à 200 %.
     expect(
       MediaQuery.textScalerOf(tester.element(premiereSalle)).scale(10),
       20,
     );
 
-    // Fait défiler le catalogue jusqu'à la deuxième salle.
-    await tester.scrollUntilVisible(
-      find.text('L’Atelier des Événements'),
-      200,
-      scrollable: find.descendant(
-        of: find.byType(ListView),
-        matching: find.byType(Scrollable),
-      ),
-    );
+    // Fait défiler jusqu'à la deuxième salle.
+    final deuxiemeSalle = find.text('L’Atelier des Événements');
+
+    await tester.scrollUntilVisible(deuxiemeSalle, 150, scrollable: defilement);
 
     await tester.pumpAndSettle();
 
-    // Vérifie la deuxième salle après le défilement.
-    expect(find.text('L’Atelier des Événements'), findsOneWidget);
-    expect(find.text('Namur'), findsOneWidget);
+    // Vérifie le nom et la ville de la deuxième salle.
+    expect(deuxiemeSalle, findsOneWidget);
+
+    final deuxiemeCarte = find.ancestor(
+      of: deuxiemeSalle,
+      matching: find.byType(Card),
+    );
+
+    expect(
+      find.descendant(of: deuxiemeCarte, matching: find.text('Namur')),
+      findsOneWidget,
+    );
 
     // Vérifie qu'aucune erreur Flutter n'a été produite.
     expect(tester.takeException(), isNull);
@@ -205,7 +234,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Sélectionne le filtre Mariage.
-    await tester.tap(find.text('Mariage'));
+    await tester.tap(find.text('Mariages'));
     await tester.pumpAndSettle();
 
     // Seule la salle adaptée au mariage reste affichée.
@@ -220,7 +249,7 @@ void main() {
     expect(find.text('Aucune salle trouvée'), findsOneWidget);
 
     // Sélectionne Tous : la recherche sur Namur reste active.
-    await tester.tap(find.text('Tous'));
+    await tester.tap(find.text('Tout'));
     await tester.pumpAndSettle();
 
     expect(find.text('Atelier des Événements'), findsOneWidget);
@@ -270,7 +299,7 @@ void main() {
     expect(find.text('Le Jardin des Fêtes'), findsNothing);
 
     // Combine Namur avec le filtre Mariage.
-    await tester.tap(find.text('Mariage'));
+    await tester.tap(find.text('Mariages'));
     await tester.pumpAndSettle();
 
     // La salle de Namur n'accepte pas
@@ -279,7 +308,7 @@ void main() {
 
     // En sélectionnant Tous, la salle
     // de Namur doit réapparaître.
-    await tester.tap(find.text('Tous'));
+    await tester.tap(find.text('Tout'));
     await tester.pumpAndSettle();
 
     expect(find.text('L’Atelier des Événements'), findsOneWidget);
