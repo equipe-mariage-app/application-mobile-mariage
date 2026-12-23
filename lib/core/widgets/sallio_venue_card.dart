@@ -8,11 +8,15 @@ class SallioVenueCard extends StatelessWidget {
   final String? imageUrl;
   final VoidCallback onTap;
 
-  // Textes fournis par l'écran qui utilise la carte.
+  // Libellés fournis par l'écran parent.
   final String? priceLabel;
   final String? capacityLabel;
   final String? imageSemanticLabel;
   final String? unavailableImageLabel;
+
+  // false : carte classique de la feature #28.
+  // true : carte de la maquette Draw.io pour la #29.
+  final bool compact;
 
   const SallioVenueCard({
     super.key,
@@ -26,6 +30,7 @@ class SallioVenueCard extends StatelessWidget {
     this.capacityLabel,
     this.imageSemanticLabel,
     this.unavailableImageLabel,
+    this.compact = false,
   });
 
   @override
@@ -34,50 +39,118 @@ class SallioVenueCard extends StatelessWidget {
 
     return Card(
       clipBehavior: Clip.antiAlias,
-      margin: const EdgeInsets.symmetric(vertical: 8),
+      margin: compact
+          ? EdgeInsets.zero
+          : const EdgeInsets.symmetric(vertical: 8),
+      elevation: compact ? 2 : null,
+      color: Colors.white,
+      shape: compact
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(15),
+              side: const BorderSide(color: Color(0xFFE5E7EB)),
+            )
+          : null,
       child: InkWell(
         onTap: onTap,
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Photo ou image de remplacement.
-            AspectRatio(
-              aspectRatio: 16 / 9,
-              child: imageUrl == null || imageUrl!.isEmpty
-                  ? _placeholder()
-                  : Image.network(
-                      imageUrl!,
-                      fit: BoxFit.cover,
-                      semanticLabel: imageSemanticLabel ?? name,
-                      errorBuilder: (_, _, _) => _placeholder(),
-                    ),
-            ),
+            // PHOTO DE LA SALLE
+            //
+            // Dans le catalogue, elle est carrée
+            // comme sur la maquette Draw.io.
+            if (compact)
+              AspectRatio(
+                aspectRatio: 1,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    _image(),
 
+                    // Cœur décoratif de la maquette.
+                    // Le système de favoris sera
+                    // développé séparément.
+                    Positioned(
+                      top: 8,
+                      right: 8,
+                      child: IgnorePointer(
+                        child: Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.94),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.favorite_border,
+                            size: 19,
+                            color: Color(0xFF0F2942),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            else
+              AspectRatio(aspectRatio: 16 / 9, child: _image()),
+
+            // INFORMATIONS
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: EdgeInsets.all(compact ? 9 : 16),
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Nom de la salle.
-                  Text(name, style: theme.textTheme.titleLarge),
+                  // NOM DE LA SALLE
+                  Text(
+                    name,
+                    maxLines: compact ? 2 : null,
+                    overflow: compact ? TextOverflow.ellipsis : null,
+                    style: compact
+                        ? theme.textTheme.titleSmall?.copyWith(
+                            color: const Color(0xFF0F2942),
+                            fontWeight: FontWeight.bold,
+                          )
+                        : theme.textTheme.titleLarge,
+                  ),
 
-                  const SizedBox(height: 8),
+                  SizedBox(height: compact ? 5 : 8),
 
-                  // Ville.
+                  // VILLE
                   Row(
                     children: [
-                      const Icon(Icons.location_on_outlined),
-                      const SizedBox(width: 6),
-                      Expanded(child: Text(city)),
+                      Icon(
+                        Icons.location_on_outlined,
+                        size: compact ? 15 : 24,
+                        color: const Color(0xFF0F2942),
+                      ),
+                      SizedBox(width: compact ? 3 : 6),
+                      Expanded(
+                        child: Text(
+                          city,
+                          maxLines: compact ? 1 : null,
+                          overflow: compact ? TextOverflow.ellipsis : null,
+                          style: compact ? theme.textTheme.bodySmall : null,
+                        ),
+                      ),
                     ],
                   ),
 
-                  // Capacité.
-                  if (capacity != null) ...[
+                  // La capacité reste affichée
+                  // sur les cartes classiques de la #28.
+                  //
+                  // Elle est masquée dans le catalogue
+                  // compact pour respecter Draw.io.
+                  if (!compact && capacity != null) ...[
                     const SizedBox(height: 8),
                     Row(
                       children: [
-                        const Icon(Icons.people_outline),
+                        const Icon(
+                          Icons.people_outline,
+                          size: 24,
+                          color: Color(0xFF0F2942),
+                        ),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(capacityLabel ?? capacity.toString()),
@@ -86,17 +159,22 @@ class SallioVenueCard extends StatelessWidget {
                     ),
                   ],
 
-                  const SizedBox(height: 12),
+                  SizedBox(height: compact ? 8 : 12),
 
-                  // Prix.
+                  // PRIX
                   Text(
                     priceLabel ?? pricePerDay.toStringAsFixed(0),
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      // Orange foncé conforme au contraste AA
-                      // sur fond blanc.
-                      color: const Color(0xFFB84A00),
-                      fontWeight: FontWeight.bold,
-                    ),
+                    maxLines: compact ? 2 : null,
+                    overflow: compact ? TextOverflow.ellipsis : null,
+                    style:
+                        (compact
+                                ? theme.textTheme.titleSmall
+                                : theme.textTheme.titleMedium)
+                            ?.copyWith(
+                              // Orange foncé accessible.
+                              color: const Color(0xFFB84A00),
+                              fontWeight: FontWeight.bold,
+                            ),
                   ),
                 ],
               ),
@@ -107,14 +185,32 @@ class SallioVenueCard extends StatelessWidget {
     );
   }
 
-  // Image affichée lorsqu'aucune photo n'est disponible.
+  // Image réelle ou image de remplacement.
+  Widget _image() {
+    if (imageUrl == null || imageUrl!.isEmpty) {
+      return _placeholder();
+    }
+
+    return Image.network(
+      imageUrl!,
+      fit: BoxFit.cover,
+      semanticLabel: imageSemanticLabel ?? name,
+      errorBuilder: (context, error, stackTrace) {
+        return _placeholder();
+      },
+    );
+  }
+
+  // Image affichée lorsqu'aucune photo
+  // n'est encore disponible.
   Widget _placeholder() {
     return Container(
       color: const Color(0xFFE9EDF2),
       alignment: Alignment.center,
       child: Icon(
         Icons.image_outlined,
-        size: 48,
+        size: compact ? 42 : 48,
+        color: const Color(0xFF0F2942),
         semanticLabel: unavailableImageLabel,
       ),
     );

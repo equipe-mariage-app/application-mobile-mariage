@@ -31,5 +31,26 @@ class FauxCatalogueRepository implements CatalogueRepository {
       capacite: 40,
       prixJournalierEnCentimes: 45000,
     ),
+
+    // Nouvelle salle à Liège.
+    Salle(
+      id: 'salle-demo-3',
+      nom: 'La Verrière Liégeoise',
+      ville: 'Liège',
+      description: 'Une salle moderne pour anniversaires et séminaires.',
+      capacite: 80,
+      prixJournalierEnCentimes: 75000,
+    ),
+
+    // Nouvelle salle à Bruxelles.
+    Salle(
+      id: 'salle-demo-4',
+      nom: 'Le Loft de Bruxelles',
+      ville: 'Bruxelles',
+      description:
+          'Un grand espace pour mariages et événements professionnels.',
+      capacite: 150,
+      prixJournalierEnCentimes: 120000,
+    ),
   ];
 }

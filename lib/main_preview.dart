@@ -68,12 +68,11 @@ class _SallioPreviewScreenState extends State<SallioPreviewScreen> {
       // Contenu de l'onglet sélectionné.
       body: SafeArea(child: _buildCurrentPage()),
 
-      // Barre de navigation réutilisable.
+      // Navigation historique de la feature #28.
       bottomNavigationBar: SallioBottomNavigation(
         explorerLabel: 'Explorer',
         mesSallesLabel: 'Mes salles',
         profilLabel: 'Profil',
-
         selectedTab: _selectedTab,
 
         // Rôle propriétaire simulé pour la démonstration.
@@ -88,7 +87,7 @@ class _SallioPreviewScreenState extends State<SallioPreviewScreen> {
     );
   }
 
-  // Construit l'écran en fonction de l'onglet et de l'état.
+  // Construit l'écran selon l'onglet et l'état.
   Widget _buildCurrentPage() {
     // Ces états ne concernent que l'onglet Explorer.
     if (_selectedTab == SallioTab.explorer) {
@@ -116,6 +115,12 @@ class _SallioPreviewScreenState extends State<SallioPreviewScreen> {
               );
             },
           );
+
+        case 'catalogue':
+          break;
+
+        default:
+          break;
       }
     }
 
@@ -157,6 +162,29 @@ class _SallioPreviewScreenState extends State<SallioPreviewScreen> {
             'Mes salles - Espace propriétaire',
             textAlign: TextAlign.center,
           ),
+        );
+
+      case SallioTab.carte:
+        return const Center(
+          child: Text('Carte - Écran à venir', textAlign: TextAlign.center),
+        );
+
+      case SallioTab.favoris:
+        return const Center(
+          child: Text('Favoris - Écran à venir', textAlign: TextAlign.center),
+        );
+
+      case SallioTab.evenements:
+        return const Center(
+          child: Text(
+            'Événements - Écran à venir',
+            textAlign: TextAlign.center,
+          ),
+        );
+
+      case SallioTab.messages:
+        return const Center(
+          child: Text('Messages - Écran à venir', textAlign: TextAlign.center),
         );
 
       case SallioTab.profil:
