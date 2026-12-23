@@ -57,5 +57,31 @@
         "type": "String"
       }
     }
-  }
+  },
+  "detailTitle": "Details van de zaal",
+  "detailPhotoUnavailable": "Foto niet beschikbaar",
+  "detailCapacity": "Capaciteit",
+  "detailCapacityPeople": "{count} personen",
+  "@detailCapacityPeople": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailPricePerDay": "Prijs per dag",
+  "detailDescription": "Beschrijving",
+  "detailNoDescription": "Geen beschrijving beschikbaar.",
+  "detailAvailability": "Beschikbaarheid",
+  "detailAvailabilityUnknown": "Beschikbaarheid onbekend",
+  "detailDeclaredDates": "Opgegeven datums",
+  "detailBook": "Reserveren",
+  "detailLoadError": "Deze zaal kan niet worden geladen.",
+  "detailRetry": "Opnieuw proberen",
+  "detailNotFound": "Deze zaal is niet gevonden of is niet meer gepubliceerd.",
+  "reservationTitle": "Een zaal reserveren",
+  "reservationPrepare": "Een reservering voorbereiden",
+  "reservationSelectedVenue": "Geselecteerde zaal",
+  "reservationNotConnected": "U kunt een reservering aanvragen zodra het reserveringsproces is aangesloten."
+
 }
