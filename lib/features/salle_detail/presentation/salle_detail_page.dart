@@ -4,6 +4,7 @@ import '../../../core/theme/sallio_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../catalogue/domain/salle.dart';
 import '../../reservation/domain/jour_reservation.dart';
+import 'calendrier_disponibilites.dart';
 
 class SalleDetailPage extends StatelessWidget {
   const SalleDetailPage({
@@ -45,7 +46,8 @@ class SalleDetailPage extends StatelessWidget {
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
-                  // PHOTO
+                  // PHOTO : emplacement provisoire.
+                  // Le modèle Salle n'a pas encore de photos.
                   ClipRRect(
                     borderRadius: BorderRadius.circular(16),
                     child: AspectRatio(
@@ -63,6 +65,7 @@ class SalleDetailPage extends StatelessWidget {
                             const SizedBox(height: 8),
                             Text(
                               textes.detailPhotoUnavailable,
+                              textAlign: TextAlign.center,
                               style: const TextStyle(color: Color(0xFF6B7280)),
                             ),
                           ],
@@ -94,11 +97,13 @@ class SalleDetailPage extends StatelessWidget {
                         color: Color(0xFF6B7280),
                       ),
                       const SizedBox(width: 5),
-                      Text(
-                        salle.ville,
-                        style: const TextStyle(
-                          color: Color(0xFF6B7280),
-                          fontSize: 15,
+                      Expanded(
+                        child: Text(
+                          salle.ville,
+                          style: const TextStyle(
+                            color: Color(0xFF6B7280),
+                            fontSize: 15,
+                          ),
                         ),
                       ),
                     ],
@@ -146,6 +151,7 @@ class SalleDetailPage extends StatelessWidget {
                     salle.description.isEmpty
                         ? textes.detailNoDescription
                         : salle.description,
+                    style: const TextStyle(height: 1.5, fontSize: 15),
                   ),
 
                   const SizedBox(height: 28),
@@ -162,6 +168,18 @@ class SalleDetailPage extends StatelessWidget {
 
                   const SizedBox(height: 12),
 
+                  // CALENDRIER
+                  // Les points orange identifient les dates
+                  // renseignées, pas les dates libres.
+                  CalendrierDisponibilites(
+                    joursDeclares: joursDeclares,
+                    libelleDeclare: textes.detailDeclaredDates,
+                    libelleInconnu: textes.detailAvailabilityUnknown,
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  // INFORMATION SUR LE STATUT
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(16),
@@ -171,6 +189,7 @@ class SalleDetailPage extends StatelessWidget {
                       border: Border.all(color: const Color(0xFFE0A253)),
                     ),
                     child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Icon(
                           Icons.help_outline,
@@ -190,27 +209,9 @@ class SalleDetailPage extends StatelessWidget {
                     ),
                   ),
 
-                  // DATES DÉCLARÉES
-                  if (joursDeclares.isNotEmpty) ...[
-                    const SizedBox(height: 18),
-                    Text(
-                      textes.detailDeclaredDates,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final jour in joursDeclares)
-                          Chip(label: Text(jour.valeur)),
-                      ],
-                    ),
-                  ],
-
+                  // La liste de Chips a été supprimée :
+                  // les dates sont déjà indiquées
+                  // directement dans le calendrier.
                   const SizedBox(height: 24),
                 ],
               ),

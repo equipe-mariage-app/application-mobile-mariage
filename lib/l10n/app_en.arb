@@ -74,7 +74,7 @@
   "detailNoDescription": "No description available.",
   "detailAvailability": "Availability",
   "detailAvailabilityUnknown": "Availability unknown",
-  "detailDeclaredDates": "Declared dates",
+  "detailDeclaredDates": "Recorded dates — availability to be confirmed",
   "detailBook": "Book",
   "detailLoadError": "Unable to load this venue.",
   "detailRetry": "Try again",

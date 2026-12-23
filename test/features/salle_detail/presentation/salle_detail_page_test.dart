@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:application_mobile_mariage/features/catalogue/domain/salle.dart';
 import 'package:application_mobile_mariage/features/reservation/domain/jour_reservation.dart';
 import 'package:application_mobile_mariage/features/reservation/presentation/reservation_demarrage_page.dart';
+import 'package:application_mobile_mariage/features/salle_detail/presentation/calendrier_disponibilites.dart';
 import 'package:application_mobile_mariage/features/salle_detail/presentation/salle_detail_page.dart';
 import 'package:application_mobile_mariage/l10n/generated/app_localizations.dart';
 
@@ -17,7 +18,6 @@ void main() {
     prixJournalierEnCentimes: 45000,
   );
 
-  // Configure les traductions pour tous les tests.
   Widget construireApplication(Widget page) {
     return MaterialApp(
       locale: const Locale('fr'),
@@ -27,9 +27,23 @@ void main() {
     );
   }
 
+  // Agrandir la fenêtre pour pouvoir tester
+  // toute la fiche sans dépendre du défilement.
+  void agrandirFenetre(WidgetTester tester) {
+    tester.view.physicalSize = const Size(800, 3000);
+    tester.view.devicePixelRatio = 1.0;
+
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+  }
+
   testWidgets(
     'affiche les informations publiques et la disponibilité inconnue',
     (tester) async {
+      agrandirFenetre(tester);
+
       await tester.pumpWidget(
         construireApplication(
           SalleDetailPage(salle: salleTest, onReserver: (_) {}),
@@ -38,59 +52,41 @@ void main() {
 
       await tester.pumpAndSettle();
 
-      final liste = find.byType(Scrollable).first;
-
-      // Descendre jusqu'au nom de la salle.
-      await tester.scrollUntilVisible(
-        find.text('Le Jardin des Fêtes'),
-        150,
-        scrollable: liste,
-      );
-
+      // Informations publiques.
       expect(find.text('Le Jardin des Fêtes'), findsOneWidget);
 
       expect(find.text('Liège'), findsOneWidget);
 
-      // Descendre jusqu'à la capacité.
-      await tester.scrollUntilVisible(
-        find.text('120 personnes'),
-        150,
-        scrollable: liste,
-      );
-
       expect(find.text('120 personnes'), findsOneWidget);
-
-      // Descendre jusqu'au prix.
-      await tester.scrollUntilVisible(
-        find.text('450 €'),
-        150,
-        scrollable: liste,
-      );
 
       expect(find.text('450 €'), findsOneWidget);
 
-      // Descendre jusqu'aux disponibilités.
-      await tester.scrollUntilVisible(
-        find.text('Disponibilité inconnue'),
-        150,
-        scrollable: liste,
-      );
+      expect(find.text('Une belle salle pour vos événements.'), findsOneWidget);
 
-      expect(find.text('Disponibilité inconnue'), findsOneWidget);
+      // Le calendrier doit être présent.
+      expect(find.byType(CalendrierDisponibilites), findsOneWidget);
 
-      // Le bouton Réserver reste visible en bas.
+      // Le statut peut apparaître à plusieurs endroits.
+      expect(find.text('Disponibilité inconnue'), findsAtLeastNWidgets(1));
+
+      // Le bouton de réservation reste visible.
       expect(find.text('Réserver'), findsOneWidget);
     },
   );
 
-  testWidgets('affiche les dates déclarées sans les annoncer disponibles', (
+  testWidgets('affiche les dates renseignées sans annoncer une disponibilité', (
     tester,
   ) async {
+    agrandirFenetre(tester);
+
     await tester.pumpWidget(
       construireApplication(
         SalleDetailPage(
           salle: salleTest,
-          joursDeclares: [JourReservation.parse('2027-01-15')],
+          joursDeclares: [
+            JourReservation.parse('2027-01-15'),
+            JourReservation.parse('2027-01-22'),
+          ],
           onReserver: (_) {},
         ),
       ),
@@ -98,23 +94,32 @@ void main() {
 
     await tester.pumpAndSettle();
 
-    final liste = find.byType(Scrollable).first;
+    // Le calendrier est affiché.
+    expect(find.byType(CalendrierDisponibilites), findsOneWidget);
 
-    await tester.scrollUntilVisible(
-      find.text('Disponibilité inconnue'),
-      150,
-      scrollable: liste,
+    final calendrier = tester.widget<CalendrierDisponibilites>(
+      find.byType(CalendrierDisponibilites),
     );
 
-    expect(find.text('Disponibilité inconnue'), findsOneWidget);
-
-    await tester.scrollUntilVisible(
-      find.text('2027-01-15'),
-      150,
-      scrollable: liste,
+    // Le calendrier reçoit les dates renseignées.
+    expect(
+      calendrier.joursDeclares.map((jour) => jour.valeur),
+      containsAll(['2027-01-15', '2027-01-22']),
     );
 
-    expect(find.text('2027-01-15'), findsOneWidget);
+    // La nouvelle légende est affichée.
+    expect(
+      find.text('Dates renseignées — disponibilité à confirmer'),
+      findsOneWidget,
+    );
+
+    // Une date renseignée ne signifie pas
+    // qu'elle est libre.
+    expect(find.text('Disponible'), findsNothing);
+
+    // Vérifier qu'on n'affiche plus les anciennes
+    // étiquettes contenant les dates complètes.
+    expect(find.byType(Chip), findsNothing);
   });
 
   testWidgets('conserve la salle lors du passage vers Réserver', (
