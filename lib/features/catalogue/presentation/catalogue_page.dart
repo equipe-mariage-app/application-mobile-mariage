@@ -92,7 +92,7 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
 
     // Orange de la maquette, avec une sélection
     // visuellement identifiable.
-    final couleur = estOrange ? const Color(0xFFFF7900) : SallioColors.primary;
+    final couleur = estOrange ? const Color(0xFFB84A00) : SallioColors.primary;
 
     return Semantics(
       button: true,

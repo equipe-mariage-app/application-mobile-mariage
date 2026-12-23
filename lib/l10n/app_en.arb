@@ -1,8 +1,61 @@
+
 {
   "@@locale": "en",
   "catalogueTitle": "Sallio catalogue",
   "catalogueEmpty": "No published venues",
   "catalogueLoadError": "Couldn't load the catalogue. Try again",
   "catalogueLoading": "Loading the catalogue",
-  "cataloguePrixParJour": "{prix} per day"
+  "cataloguePrixParJour": "{prix} per day",
+
+  "navExplorer": "Explore",
+  "navFavorites": "Favorites",
+  "navEvents": "Events",
+  "navMessages": "Messages",
+  "navMyVenues": "My venues",
+  "navProfile": "Profile",
+  "screenUnavailable": "This screen is not available yet.",
+
+  "catalogueSearchHint": "Search for a venue in Belgium...",
+  "catalogueFilterAll": "All",
+  "catalogueFilterWeddings": "Weddings",
+  "catalogueFilterBirthdays": "Birthdays",
+  "catalogueFilterCorporate": "Corporate parties",
+  "catalogueFeaturedCities": "Featured cities",
+  "catalogueCityLabel": "City",
+  "catalogueAllCities": "All cities",
+  "cataloguePopularVenues": "Popular venues",
+  "cataloguePhotoUnavailable": "Photo unavailable",
+  "catalogueRetry": "Retry",
+
+  "catalogueNoVenuesMessage": "No venues are currently available.",
+  "catalogueNoResultsTitle": "No venues found",
+  "catalogueNoResultsMessage": "No venues match your criteria. Change your search or reset the filters.",
+  "catalogueResetFilters": "Reset filters",
+
+  "catalogueVenueSelected": "Selected venue: {name}",
+  "@catalogueVenueSelected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+
+  "cataloguePeople": "{count} people",
+  "@cataloguePeople": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "catalogueCityFilter": "Filter venues in {city}",
+  "@catalogueCityFilter": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  }
 }

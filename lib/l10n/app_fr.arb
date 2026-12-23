@@ -1,3 +1,4 @@
+
 {
   "@@locale": "fr",
   "catalogueTitle": "Catalogue Sallio",
@@ -26,6 +27,58 @@
         "optionalParameters": {
           "name": "EUR"
         }
+      }
+    }
+  },
+
+  "navExplorer": "Explorer",
+  "navFavorites": "Favoris",
+  "navEvents": "Événements",
+  "navMessages": "Messages",
+  "navMyVenues": "Mes salles",
+  "navProfile": "Profil",
+  "screenUnavailable": "Cet écran n'est pas encore disponible.",
+
+  "catalogueSearchHint": "Rechercher une salle en Belgique...",
+  "catalogueFilterAll": "Tout",
+  "catalogueFilterWeddings": "Mariages",
+  "catalogueFilterBirthdays": "Anniversaires",
+  "catalogueFilterCorporate": "Soirées d'entreprise",
+  "catalogueFeaturedCities": "Villes phares",
+  "catalogueCityLabel": "Ville",
+  "catalogueAllCities": "Toutes les villes",
+  "cataloguePopularVenues": "Salles populaires",
+  "cataloguePhotoUnavailable": "Photo indisponible",
+  "catalogueRetry": "Réessayer",
+
+  "catalogueNoVenuesMessage": "Aucune salle n'est disponible pour le moment.",
+  "catalogueNoResultsTitle": "Aucune salle trouvée",
+  "catalogueNoResultsMessage": "Aucune salle ne correspond à vos critères. Modifiez votre recherche ou réinitialisez les filtres.",
+  "catalogueResetFilters": "Réinitialiser les filtres",
+
+  "catalogueVenueSelected": "Salle sélectionnée : {name}",
+  "@catalogueVenueSelected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+
+  "cataloguePeople": "{count} personnes",
+  "@cataloguePeople": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "catalogueCityFilter": "Filtrer les salles à {city}",
+  "@catalogueCityFilter": {
+    "placeholders": {
+      "city": {
+        "type": "String"
       }
     }
   }
