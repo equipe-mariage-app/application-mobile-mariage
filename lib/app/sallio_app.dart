@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../core/theme/sallio_theme.dart';
@@ -15,8 +14,7 @@ class SallioApp extends StatelessWidget {
       title: 'Sallio',
       debugShowCheckedModeBanner: false,
       theme: SallioTheme.light,
-      localizationsDelegates:
-          AppLocalizations.localizationsDelegates,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: const _SallioHome(),
     );
@@ -50,11 +48,7 @@ class _SallioHome extends StatelessWidget {
 
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(
-                content: Text(textes.screenUnavailable),
-              ),
-            );
+            ..showSnackBar(SnackBar(content: Text(textes.screenUnavailable)));
         },
       ),
     );
