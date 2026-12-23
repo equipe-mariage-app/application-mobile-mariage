@@ -81,5 +81,31 @@
         "type": "String"
       }
     }
-  }
+  },
+  "detailTitle": "Détails de la salle",
+  "detailPhotoUnavailable": "Photo non disponible",
+  "detailCapacity": "Capacité",
+  "detailCapacityPeople": "{count} personnes",
+  "@detailCapacityPeople": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailPricePerDay": "Prix par jour",
+  "detailDescription": "Description",
+  "detailNoDescription": "Aucune description disponible.",
+  "detailAvailability": "Disponibilités",
+  "detailAvailabilityUnknown": "Disponibilité inconnue",
+  "detailDeclaredDates": "Dates renseignées — disponibilité à confirmer",
+  "detailBook": "Réserver",
+  "detailLoadError": "Impossible de charger cette salle.",
+  "detailRetry": "Réessayer",
+  "detailNotFound": "Cette salle est introuvable ou n’est plus publiée.",
+  "reservationTitle": "Réserver une salle",
+  "reservationPrepare": "Préparer une réservation",
+  "reservationSelectedVenue": "Salle sélectionnée",
+  "reservationNotConnected": "La demande de réservation sera disponible lorsque le parcours de réservation sera connecté."
+
 }

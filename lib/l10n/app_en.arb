@@ -57,5 +57,31 @@
         "type": "String"
       }
     }
-  }
+  },
+  "detailTitle": "Venue details",
+  "detailPhotoUnavailable": "Photo unavailable",
+  "detailCapacity": "Capacity",
+  "detailCapacityPeople": "{count} people",
+  "@detailCapacityPeople": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailPricePerDay": "Price per day",
+  "detailDescription": "Description",
+  "detailNoDescription": "No description available.",
+  "detailAvailability": "Availability",
+  "detailAvailabilityUnknown": "Availability unknown",
+  "detailDeclaredDates": "Recorded dates — availability to be confirmed",
+  "detailBook": "Book",
+  "detailLoadError": "Unable to load this venue.",
+  "detailRetry": "Try again",
+  "detailNotFound": "This venue was not found or is no longer published.",
+  "reservationTitle": "Book a venue",
+  "reservationPrepare": "Prepare a booking",
+  "reservationSelectedVenue": "Selected venue",
+  "reservationNotConnected": "Booking requests will be available once the booking flow is connected."
+
 }

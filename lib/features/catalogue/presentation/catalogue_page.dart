@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../reservation/presentation/reservation_demarrage_page.dart';
+import '../../salle_detail/presentation/salle_detail_route.dart';
 
 import '../../../core/theme/sallio_theme.dart';
 import '../../../core/widgets/sallio_state_views.dart';
@@ -418,9 +420,22 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
       unavailableImageLabel: textes.cataloguePhotoUnavailable,
       imageSemanticLabel: salle.nom,
       compact: compact,
+
       onTap: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(textes.catalogueVenueSelected(salle.nom))),
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => SalleDetailRoute(
+              salleId: salle.id,
+              onReserver: (salleSelectionnee) {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        ReservationDemarragePage(salle: salleSelectionnee),
+                  ),
+                );
+              },
+            ),
+          ),
         );
       },
     );
