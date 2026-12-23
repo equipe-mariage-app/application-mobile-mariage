@@ -120,3 +120,6 @@ app.*.symbols
 
 # Generated Flutter localizations
 /lib/l10n/generated/
+# Firebase (journaux des émulateurs)
+*-debug.log
+.firebase/
