@@ -3,21 +3,19 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/sallio_theme.dart';
 import '../../reservation/domain/jour_reservation.dart';
 
-/// Calendrier public provisoire.
-///
-/// Une date déclarée est marquée visuellement, mais
-/// son statut reste inconnu tant que #40 n'est pas intégré.
 class CalendrierDisponibilites extends StatefulWidget {
   const CalendrierDisponibilites({
     super.key,
     required this.joursDeclares,
     required this.libelleDeclare,
     required this.libelleInconnu,
+    required this.libelleNonRenseigne,
   });
 
   final List<JourReservation> joursDeclares;
   final String libelleDeclare;
   final String libelleInconnu;
+  final String libelleNonRenseigne;
 
   @override
   State<CalendrierDisponibilites> createState() =>
@@ -64,6 +62,7 @@ class _CalendrierDisponibilitesState extends State<CalendrierDisponibilites> {
   void _changerMois(int decalage) {
     setState(() {
       _moisAffiche = DateTime(_moisAffiche.year, _moisAffiche.month + decalage);
+
       _jourSelectionne = null;
     });
   }
@@ -80,11 +79,9 @@ class _CalendrierDisponibilitesState extends State<CalendrierDisponibilites> {
       0,
     ).day;
 
-    // DateTime.weekday : lundi = 1, dimanche = 7.
+    // Les semaines commencent le lundi.
     final casesAvantPremierJour = premierJour.weekday - 1;
 
-    // MaterialLocalizations fournit dimanche en premier.
-    // On réorganise pour commencer par lundi.
     final joursSemaine = localisations.narrowWeekdays;
 
     final entetes = [...joursSemaine.sublist(1), joursSemaine.first];
@@ -92,6 +89,32 @@ class _CalendrierDisponibilitesState extends State<CalendrierDisponibilites> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // CALENDRIER SANS DATES RENSEIGNÉES
+        if (widget.joursDeclares.isEmpty) ...[
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF1F3F5),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.event_busy_outlined, color: Color(0xFF6B7280)),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    widget.libelleNonRenseigne,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
+
+        // NAVIGATION ENTRE LES MOIS
         Row(
           children: [
             IconButton(
@@ -120,6 +143,7 @@ class _CalendrierDisponibilitesState extends State<CalendrierDisponibilites> {
 
         const SizedBox(height: 8),
 
+        // EN-TÊTES DES JOURS
         Row(
           children: [
             for (final jour in entetes)
@@ -139,6 +163,7 @@ class _CalendrierDisponibilitesState extends State<CalendrierDisponibilites> {
 
         const SizedBox(height: 8),
 
+        // GRILLE DU CALENDRIER
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -167,13 +192,20 @@ class _CalendrierDisponibilitesState extends State<CalendrierDisponibilites> {
                 _jourSelectionne != null &&
                 _cleJour(_jourSelectionne!) == _cleJour(date);
 
+            // Traduction automatique de la date :
+            // français, néerlandais ou anglais.
+            final dateLocalisee = localisations.formatFullDate(date);
+
+            final descriptionAccessibilite = [
+              dateLocalisee,
+              if (declare) widget.libelleDeclare,
+              widget.libelleInconnu,
+            ].join(', ');
+
             return Semantics(
               button: true,
               selected: selectionne,
-              label:
-                  '${_cleJour(date)}, '
-                  '${declare ? '${widget.libelleDeclare}, ' : ''}'
-                  '${widget.libelleInconnu}',
+              label: descriptionAccessibilite,
               child: Material(
                 color: selectionne
                     ? SallioColors.primary
@@ -220,26 +252,30 @@ class _CalendrierDisponibilitesState extends State<CalendrierDisponibilites> {
 
         const SizedBox(height: 12),
 
-        Row(
-          children: [
-            const Icon(Icons.circle, size: 10, color: Color(0xFFB84A00)),
-            const SizedBox(width: 8),
-            Expanded(child: Text(widget.libelleDeclare)),
-          ],
-        ),
+        // LÉGENDE DES DATES RENSEIGNÉES
+        if (widget.joursDeclares.isNotEmpty) ...[
+          Row(
+            children: [
+              const Icon(Icons.circle, size: 10, color: Color(0xFFB84A00)),
+              const SizedBox(width: 8),
+              Expanded(child: Text(widget.libelleDeclare)),
+            ],
+          ),
 
-        const SizedBox(height: 10),
+          const SizedBox(height: 10),
+        ],
 
+        // DATE SÉLECTIONNÉE AU FORMAT LOCAL
         if (_jourSelectionne != null)
           Text(
-            '${_cleJour(_jourSelectionne!)} — '
-            '${widget.libelleInconnu}',
+            '${localisations.formatFullDate(_jourSelectionne!)}'
+            ' — ${widget.libelleInconnu}',
             style: const TextStyle(
               color: SallioColors.primary,
               fontWeight: FontWeight.w600,
             ),
           )
-        else
+        else if (widget.joursDeclares.isNotEmpty)
           Text(
             widget.libelleInconnu,
             style: const TextStyle(color: Color(0xFF6B7280)),

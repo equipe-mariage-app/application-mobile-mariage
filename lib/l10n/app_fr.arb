@@ -98,6 +98,7 @@
   "detailNoDescription": "Aucune description disponible.",
   "detailAvailability": "Disponibilités",
   "detailAvailabilityUnknown": "Disponibilité inconnue",
+  "detailAvailabilityNotProvided": "Disponibilités non renseignées",
   "detailDeclaredDates": "Dates renseignées — disponibilité à confirmer",
   "detailBook": "Réserver",
   "detailLoadError": "Impossible de charger cette salle.",
