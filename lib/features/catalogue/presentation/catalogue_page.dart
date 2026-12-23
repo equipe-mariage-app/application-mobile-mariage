@@ -2,15 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/sallio_theme.dart';
-import '../../../core/widgets/sallio_venue_card.dart';
 import '../../../core/widgets/sallio_state_views.dart';
+import '../../../core/widgets/sallio_venue_card.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../domain/filtrer_salles.dart';
 import '../domain/salle.dart';
 import 'catalogue_view_model.dart';
 
 // Catégories provisoires des salles de démonstration.
-// Elles seront remplacées par les vraies catégories.
 const _typesParSalleDemo = <String, Set<TypeEvenement>>{
   'salle-demo-1': {TypeEvenement.mariage, TypeEvenement.anniversaire},
   'salle-demo-2': {TypeEvenement.anniversaire, TypeEvenement.seminaire},
@@ -18,7 +17,7 @@ const _typesParSalleDemo = <String, Set<TypeEvenement>>{
   'salle-demo-4': {TypeEvenement.mariage, TypeEvenement.seminaire},
 };
 
-// Villes présentes sur la maquette Draw.io.
+// Villes présentes dans la maquette Draw.io.
 const _villesPhares = <String>['Liège', 'Bruxelles', 'Namur', 'Anvers'];
 
 class CataloguePage extends ConsumerStatefulWidget {
@@ -33,9 +32,29 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
   TypeEvenement? _typeSelectionne;
   String? _villeSelectionnee;
 
-  // ---------------------------------
-  // CATEGORIES D'EVENEMENTS
-  // ---------------------------------
+  // Contrôleur permettant de vider le champ de recherche.
+  final TextEditingController _rechercheController = TextEditingController();
+
+  @override
+  void dispose() {
+    _rechercheController.dispose();
+    super.dispose();
+  }
+
+  // CU-01 : réinitialisation de tous les filtres.
+  void _reinitialiserFiltres() {
+    _rechercheController.clear();
+
+    setState(() {
+      _recherche = '';
+      _typeSelectionne = null;
+      _villeSelectionnee = null;
+    });
+  }
+
+  // -----------------------------------------
+  // FILTRES PAR TYPE D'ÉVÉNEMENT
+  // -----------------------------------------
 
   Widget _boutonFiltre(String titre, TypeEvenement? type) {
     final estSelectionne = _typeSelectionne == type;
@@ -64,9 +83,9 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
     );
   }
 
-  // ---------------------------------
-  // ICONES DES VILLES
-  // ---------------------------------
+  // -----------------------------------------
+  // ICÔNES DES VILLES
+  // -----------------------------------------
 
   IconData _iconeVille(String ville) {
     switch (ville.toLowerCase()) {
@@ -83,21 +102,23 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
     }
   }
 
-  // ---------------------------------
-  // TUILES DES VILLES PHARES
-  // ---------------------------------
+  // -----------------------------------------
+  // VILLES PHARES
+  // -----------------------------------------
 
   Widget _tuileVille(String ville, bool estSelectionnee) {
+    final textes = AppLocalizations.of(context);
+
     final estOrange = ville == 'Bruxelles' || ville == 'Anvers';
 
-    // Orange de la maquette, avec une sélection
-    // visuellement identifiable.
-    final couleur = estOrange ? const Color(0xFFFF7900) : SallioColors.primary;
+    // Correction du contraste WCAG :
+    // #B84A00 au lieu de #FF7900.
+    final couleur = estOrange ? const Color(0xFFB84A00) : SallioColors.primary;
 
     return Semantics(
       button: true,
       selected: estSelectionnee,
-      label: 'Filtrer les salles à $ville',
+      label: textes.catalogueCityFilter(ville),
       child: Material(
         color: couleur,
         borderRadius: BorderRadius.circular(13),
@@ -141,17 +162,19 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
     );
   }
 
-  // ---------------------------------
-  // EN-TETE ACCUEIL / EXPLORER
-  // ---------------------------------
+  // -----------------------------------------
+  // EN-TÊTE DU CATALOGUE
+  // -----------------------------------------
 
   Widget _construireEntete(List<String> villes, String? villeActive) {
+    final textes = AppLocalizations.of(context);
+
     final facteurTexte = MediaQuery.textScalerOf(context).scale(14) / 14;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // 1. RECHERCHE ARRONDIE
+        // BARRE DE RECHERCHE
         Padding(
           padding: const EdgeInsets.fromLTRB(8, 20, 8, 8),
           child: Material(
@@ -160,8 +183,9 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
             shadowColor: Colors.black26,
             borderRadius: BorderRadius.circular(32),
             child: TextField(
+              controller: _rechercheController,
               decoration: InputDecoration(
-                hintText: ' Rechercher une salle en Belgique...',
+                hintText: textes.catalogueSearchHint,
                 hintStyle: const TextStyle(
                   color: Color(0xFF6B7280),
                   fontSize: 13,
@@ -198,55 +222,58 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
           ),
         ),
 
-        // 2. CATEGORIES COMME SUR DRAW.IO
+        // CATÉGORIES
         const SizedBox(height: 5),
-
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Row(
             children: [
-              _boutonFiltre('Tout', null),
+              _boutonFiltre(textes.catalogueFilterAll, null),
               const SizedBox(width: 7),
-              _boutonFiltre('Mariages', TypeEvenement.mariage),
+              _boutonFiltre(
+                textes.catalogueFilterWeddings,
+                TypeEvenement.mariage,
+              ),
               const SizedBox(width: 7),
-              _boutonFiltre('Anniversaires', TypeEvenement.anniversaire),
+              _boutonFiltre(
+                textes.catalogueFilterBirthdays,
+                TypeEvenement.anniversaire,
+              ),
               const SizedBox(width: 7),
-              _boutonFiltre("Soirées d'entreprise", TypeEvenement.seminaire),
+              _boutonFiltre(
+                textes.catalogueFilterCorporate,
+                TypeEvenement.seminaire,
+              ),
             ],
           ),
         ),
 
-        // 3. VILLES PHARES
+        // TITRE DES VILLES PHARES
         const SizedBox(height: 12),
-
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 8),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Text(
-            'Villes phares',
-            style: TextStyle(
+            textes.catalogueFeaturedCities,
+            style: const TextStyle(
               color: SallioColors.primary,
               fontSize: 17,
               fontWeight: FontWeight.bold,
             ),
           ),
         ),
-
         const SizedBox(height: 9),
 
+        // QUATRE VILLES PHARES
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: LayoutBuilder(
             builder: (context, constraints) {
-              // Quatre tuiles sur téléphone.
-              // À 200 % de texte, on passe
-              // sur deux lignes pour éviter
-              // de masquer les libellés.
-              final deuxLignes = contraintesPetites(
-                constraints.maxWidth,
-                facteurTexte,
-              );
+              final deuxLignes =
+                  constraints.maxWidth < 310 || facteurTexte >= 1.5;
 
+              // Deux lignes sur petit écran
+              // ou lorsque le texte est très agrandi.
               if (deuxLignes) {
                 return Column(
                   children: [
@@ -306,12 +333,8 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
           ),
         ),
 
-        // 4. FILTRE PAR VILLE
-        //
-        // Conservé pour ne pas perdre
-        // le filtre complémentaire existant.
+        // FILTRE COMPLÉMENTAIRE PAR VILLE
         const SizedBox(height: 12),
-
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: DropdownButtonFormField<String>(
@@ -319,7 +342,7 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
             initialValue: villeActive ?? '',
             isExpanded: true,
             decoration: InputDecoration(
-              labelText: 'Ville',
+              labelText: textes.catalogueCityLabel,
               prefixIcon: const Icon(Icons.location_on_outlined),
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 12,
@@ -330,9 +353,9 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
               ),
             ),
             items: [
-              const DropdownMenuItem<String>(
+              DropdownMenuItem<String>(
                 value: '',
-                child: Text('Toutes les villes'),
+                child: Text(textes.catalogueAllCities),
               ),
               for (final ville in {...villes, ..._villesPhares})
                 DropdownMenuItem<String>(value: ville, child: Text(ville)),
@@ -347,41 +370,35 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
           ),
         ),
 
-        // 5. SALLES POPULAIRES
+        // SALLES POPULAIRES
         const SizedBox(height: 17),
-
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 8),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Text(
-            'Salles populaires',
-            style: TextStyle(
+            textes.cataloguePopularVenues,
+            style: const TextStyle(
               color: SallioColors.primary,
               fontSize: 17,
               fontWeight: FontWeight.bold,
             ),
           ),
         ),
-
         const SizedBox(height: 12),
       ],
     );
   }
 
-  bool contraintesPetites(double largeur, double facteurTexte) {
-    return largeur < 310 || facteurTexte >= 1.5;
-  }
-
-  // ---------------------------------
-  // COMPOSANTS D'ETAT DE LA #28
-  // ---------------------------------
+  // -----------------------------------------
+  // ÉTATS COMMUNS DE LA FEATURE #28
+  // -----------------------------------------
 
   Widget _etatDansListe(Widget enfant) {
     return SliverToBoxAdapter(child: SizedBox(height: 300, child: enfant));
   }
 
-  // ---------------------------------
-  // CARTE DE SALLE COMMUNE #28
-  // ---------------------------------
+  // -----------------------------------------
+  // CARTES DES SALLES
+  // -----------------------------------------
 
   Widget _carteSalle(
     Salle salle,
@@ -397,21 +414,21 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
       priceLabel: textes.cataloguePrixParJour(
         salle.prixJournalierEnCentimes / 100,
       ),
-      capacityLabel: '${salle.capacite} personnes',
-      unavailableImageLabel: 'Photo indisponible',
+      capacityLabel: textes.cataloguePeople(salle.capacite),
+      unavailableImageLabel: textes.cataloguePhotoUnavailable,
       imageSemanticLabel: salle.nom,
       compact: compact,
       onTap: () {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Salle sélectionnée : ${salle.nom}')),
+          SnackBar(content: Text(textes.catalogueVenueSelected(salle.nom))),
         );
       },
     );
   }
 
-  // ---------------------------------
-  // PAGE DU CATALOGUE
-  // ---------------------------------
+  // -----------------------------------------
+  // CONSTRUCTION DE LA PAGE
+  // -----------------------------------------
 
   @override
   Widget build(BuildContext context) {
@@ -419,6 +436,7 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
 
     final textes = AppLocalizations.of(context);
 
+    // Villes disponibles dans les données.
     final villes = catalogue.maybeWhen(
       data: (salles) {
         final liste = salles
@@ -434,8 +452,7 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
       orElse: () => <String>[],
     );
 
-    // Permet de sélectionner Anvers
-    // même sans salle de démonstration.
+    // Anvers reste visible même sans salle démo.
     final villesDisponibles = <String>{...villes, ..._villesPhares};
 
     final villeActive = villesDisponibles.contains(_villeSelectionnee)
@@ -444,14 +461,13 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
 
     return Scaffold(
       backgroundColor: Colors.white,
-
-      // Aucun AppBar bleu :
-      // conforme à la maquette Accueil.
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
+            // Recherche, catégories et villes.
             SliverToBoxAdapter(child: _construireEntete(villes, villeActive)),
 
+            // Chargement, erreur ou résultats.
             catalogue.when<Widget>(
               skipLoadingOnRefresh: false,
 
@@ -462,7 +478,7 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
               error: (error, stackTrace) => _etatDansListe(
                 SallioErrorView(
                   message: textes.catalogueLoadError,
-                  retryLabel: 'Réessayer',
+                  retryLabel: textes.catalogueRetry,
                   onRetry: () {
                     ref.read(catalogueViewModelProvider.notifier).reessayer();
                   },
@@ -470,15 +486,17 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
               ),
 
               data: (salles) {
+                // Aucune salle publiée.
                 if (salles.isEmpty) {
                   return _etatDansListe(
                     SallioEmptyView(
                       title: textes.catalogueEmpty,
-                      message: 'Aucune salle disponible pour le moment.',
+                      message: textes.catalogueNoVenuesMessage,
                     ),
                   );
                 }
 
+                // Recherche + type d'événement + ville.
                 final resultats = filtrerSalles(
                   salles: salles,
                   recherche: _recherche,
@@ -487,15 +505,38 @@ class _CataloguePageState extends ConsumerState<CataloguePage> {
                   ville: villeActive,
                 );
 
+                // ---------------------------------
+                // CU-01 : AUCUN RÉSULTAT
+                // ---------------------------------
+                //
+                // Affiche le message d'état vide
+                // et le bouton de réinitialisation.
                 if (resultats.isEmpty) {
                   return _etatDansListe(
-                    const SallioEmptyView(
-                      title: 'Aucune salle trouvée',
-                      message:
-                          'Essaie une autre recherche ou modifie les filtres.',
+                    Column(
+                      children: [
+                        Expanded(
+                          child: SallioEmptyView(
+                            title: textes.catalogueNoResultsTitle,
+                            message: textes.catalogueNoResultsMessage,
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                          child: FilledButton.icon(
+                            onPressed: _reinitialiserFiltres,
+                            icon: const Icon(Icons.refresh),
+                            label: Text(textes.catalogueResetFilters),
+                          ),
+                        ),
+                      ],
                     ),
                   );
                 }
+
+                // ---------------------------------
+                // GRILLE RESPONSIVE DES SALLES
+                // ---------------------------------
 
                 return SliverLayoutBuilder(
                   builder: (context, constraints) {

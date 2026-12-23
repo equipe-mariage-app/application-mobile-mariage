@@ -1,8 +1,61 @@
+
 {
   "@@locale": "nl",
   "catalogueTitle": "Sallio-catalogus",
   "catalogueEmpty": "Geen zalen gepubliceerd",
   "catalogueLoadError": "Kan de catalogus niet laden. Opnieuw proberen",
   "catalogueLoading": "Catalogus laden",
-  "cataloguePrixParJour": "{prix} per dag"
+  "cataloguePrixParJour": "{prix} per dag",
+
+  "navExplorer": "Verkennen",
+  "navFavorites": "Favorieten",
+  "navEvents": "Evenementen",
+  "navMessages": "Berichten",
+  "navMyVenues": "Mijn zalen",
+  "navProfile": "Profiel",
+  "screenUnavailable": "Dit scherm is nog niet beschikbaar.",
+
+  "catalogueSearchHint": "Zoek een zaal in België...",
+  "catalogueFilterAll": "Alles",
+  "catalogueFilterWeddings": "Bruiloften",
+  "catalogueFilterBirthdays": "Verjaardagen",
+  "catalogueFilterCorporate": "Bedrijfsfeesten",
+  "catalogueFeaturedCities": "Populaire steden",
+  "catalogueCityLabel": "Stad",
+  "catalogueAllCities": "Alle steden",
+  "cataloguePopularVenues": "Populaire zalen",
+  "cataloguePhotoUnavailable": "Foto niet beschikbaar",
+  "catalogueRetry": "Opnieuw proberen",
+
+  "catalogueNoVenuesMessage": "Er zijn momenteel geen zalen beschikbaar.",
+  "catalogueNoResultsTitle": "Geen zalen gevonden",
+  "catalogueNoResultsMessage": "Geen enkele zaal voldoet aan uw criteria. Pas uw zoekopdracht aan of stel de filters opnieuw in.",
+  "catalogueResetFilters": "Filters resetten",
+
+  "catalogueVenueSelected": "Geselecteerde zaal: {name}",
+  "@catalogueVenueSelected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+
+  "cataloguePeople": "{count} personen",
+  "@cataloguePeople": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "catalogueCityFilter": "Zalen filteren in {city}",
+  "@catalogueCityFilter": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  }
 }

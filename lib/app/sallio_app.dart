@@ -26,75 +26,29 @@ class _SallioHome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final langue = Localizations.localeOf(context).languageCode;
-
-    final explorerLabel = switch (langue) {
-      'nl' => 'Verkennen',
-      'en' => 'Explore',
-      _ => 'Explorer',
-    };
-
-    final favorisLabel = switch (langue) {
-      'nl' => 'Favorieten',
-      'en' => 'Favorites',
-      _ => 'Favoris',
-    };
-
-    final evenementsLabel = switch (langue) {
-      'nl' => 'Evenementen',
-      'en' => 'Events',
-      _ => 'Événements',
-    };
-
-    final messagesLabel = switch (langue) {
-      'nl' => 'Berichten',
-      'en' => 'Messages',
-      _ => 'Messages',
-    };
-
-    final mesSallesLabel = switch (langue) {
-      'nl' => 'Mijn zalen',
-      'en' => 'My venues',
-      _ => 'Mes salles',
-    };
-
-    final profilLabel = switch (langue) {
-      'nl' => 'Profiel',
-      'en' => 'Profile',
-      _ => 'Profil',
-    };
-
-    final messageIndisponible = switch (langue) {
-      'nl' => 'Dit scherm is nog niet beschikbaar.',
-      'en' => 'This screen is not available yet.',
-      _ => "Cet écran n'est pas encore disponible.",
-    };
+    // Les libellés proviennent maintenant des fichiers ARB.
+    final textes = AppLocalizations.of(context);
 
     return Scaffold(
-      // Catalogue de la feature #29.
       body: const CataloguePage(),
-
-      // Navigation commune de la #28,
-      // adaptée aux cinq onglets de Draw.io.
       bottomNavigationBar: SallioBottomNavigation(
         selectedTab: SallioTab.explorer,
         showAllTabs: true,
         isOwner: false,
-        explorerLabel: explorerLabel,
-        favorisLabel: favorisLabel,
-        evenementsLabel: evenementsLabel,
-        messagesLabel: messagesLabel,
-        mesSallesLabel: mesSallesLabel,
-        profilLabel: profilLabel,
+        explorerLabel: textes.navExplorer,
+        favorisLabel: textes.navFavorites,
+        evenementsLabel: textes.navEvents,
+        messagesLabel: textes.navMessages,
+        mesSallesLabel: textes.navMyVenues,
+        profilLabel: textes.navProfile,
         onTabSelected: (onglet) {
           if (onglet == SallioTab.explorer) {
             return;
           }
 
-          // Les autres onglets sont uniquement visuels.
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text(messageIndisponible)));
+            ..showSnackBar(SnackBar(content: Text(textes.screenUnavailable)));
         },
       ),
     );

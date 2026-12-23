@@ -30,7 +30,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Villes phares'), findsOneWidget);
+    expect(find.text('Featured cities'), findsOneWidget);
     expect(find.text('Salle du test'), findsOneWidget);
     expect(find.text('Le Jardin des Fêtes'), findsNothing);
   });
