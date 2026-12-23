@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,27 +9,25 @@ import '../data/faux_disponibilites_repository.dart';
 import '../domain/disponibilites_publiques_repository.dart';
 import 'salle_detail_page.dart';
 
-final salleDetailProvider =
-    FutureProvider.family<Salle?, String>((ref, salleId) {
-  return ref
-      .watch(catalogueRepositoryProvider)
-      .trouverSallePubliee(salleId);
+final salleDetailProvider = FutureProvider.family<Salle?, String>((
+  ref,
+  salleId,
+) {
+  return ref.watch(catalogueRepositoryProvider).trouverSallePubliee(salleId);
 });
 
 /// Source provisoire remplaçable lorsque #40 sera disponible.
 final disponibilitesPubliquesRepositoryProvider =
     Provider<DisponibilitesPubliquesRepository>(
-  (ref) => FauxDisponibilitesRepository(),
-);
+      (ref) => FauxDisponibilitesRepository(),
+    );
 
 final joursDeclaresProvider =
-    FutureProvider.family<List<JourReservation>, String>(
-  (ref, salleId) {
-    return ref
-        .watch(disponibilitesPubliquesRepositoryProvider)
-        .listerJoursDeclares(salleId);
-  },
-);
+    FutureProvider.family<List<JourReservation>, String>((ref, salleId) {
+      return ref
+          .watch(disponibilitesPubliquesRepositoryProvider)
+          .listerJoursDeclares(salleId);
+    });
 
 class SalleDetailRoute extends ConsumerWidget {
   const SalleDetailRoute({
@@ -50,9 +47,7 @@ class SalleDetailRoute extends ConsumerWidget {
     Widget chargement() {
       return Scaffold(
         appBar: AppBar(title: Text(textes.detailTitle)),
-        body: const Center(
-          child: CircularProgressIndicator(),
-        ),
+        body: const Center(child: CircularProgressIndicator()),
       );
     }
 
@@ -78,22 +73,16 @@ class SalleDetailRoute extends ConsumerWidget {
 
     return resultat.when(
       loading: chargement,
-      error: (error, stackTrace) => erreur(
-        () => ref.invalidate(salleDetailProvider(salleId)),
-      ),
+      error: (error, stackTrace) =>
+          erreur(() => ref.invalidate(salleDetailProvider(salleId))),
       data: (salle) {
         if (salle == null) {
           return Scaffold(
-            appBar: AppBar(
-              title: Text(textes.detailTitle),
-            ),
+            appBar: AppBar(title: Text(textes.detailTitle)),
             body: Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Text(
-                  textes.detailNotFound,
-                  textAlign: TextAlign.center,
-                ),
+                child: Text(textes.detailNotFound, textAlign: TextAlign.center),
               ),
             ),
           );
@@ -103,9 +92,8 @@ class SalleDetailRoute extends ConsumerWidget {
 
         return jours.when(
           loading: chargement,
-          error: (error, stackTrace) => erreur(
-            () => ref.invalidate(joursDeclaresProvider(salleId)),
-          ),
+          error: (error, stackTrace) =>
+              erreur(() => ref.invalidate(joursDeclaresProvider(salleId))),
           data: (datesDeclarees) => SalleDetailPage(
             salle: salle,
             joursDeclares: datesDeclarees,

@@ -1,4 +1,3 @@
-
 import '../../reservation/domain/jour_reservation.dart';
 import '../domain/disponibilites_publiques_repository.dart';
 
@@ -23,9 +22,7 @@ class FauxDisponibilitesRepository
         JourReservation.parse('2027-01-18'),
         JourReservation.parse('2027-02-12'),
       ],
-      'salle-demo-3': [
-        JourReservation.parse('2027-01-25'),
-      ],
+      'salle-demo-3': [JourReservation.parse('2027-01-25')],
       'salle-demo-4': [
         JourReservation.parse('2027-02-05'),
         JourReservation.parse('2027-02-19'),
@@ -34,9 +31,7 @@ class FauxDisponibilitesRepository
   }
 
   @override
-  Future<List<JourReservation>> listerJoursDeclares(
-    String salleId,
-  ) async {
+  Future<List<JourReservation>> listerJoursDeclares(String salleId) async {
     return List<JourReservation>.unmodifiable(
       _joursParSalle[salleId] ?? const [],
     );

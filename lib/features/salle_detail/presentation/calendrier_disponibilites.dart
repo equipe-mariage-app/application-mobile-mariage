@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/sallio_theme.dart';
@@ -25,8 +24,7 @@ class CalendrierDisponibilites extends StatefulWidget {
       _CalendrierDisponibilitesState();
 }
 
-class _CalendrierDisponibilitesState
-    extends State<CalendrierDisponibilites> {
+class _CalendrierDisponibilitesState extends State<CalendrierDisponibilites> {
   late DateTime _moisAffiche;
   DateTime? _jourSelectionne;
 
@@ -37,20 +35,15 @@ class _CalendrierDisponibilitesState
     final maintenant = DateTime.now();
 
     if (widget.joursDeclares.isNotEmpty) {
-      final dates = widget.joursDeclares
-          .map((jour) => DateTime.parse(jour.valeur))
-          .toList()
-        ..sort();
+      final dates =
+          widget.joursDeclares
+              .map((jour) => DateTime.parse(jour.valeur))
+              .toList()
+            ..sort();
 
-      _moisAffiche = DateTime(
-        dates.first.year,
-        dates.first.month,
-      );
+      _moisAffiche = DateTime(dates.first.year, dates.first.month);
     } else {
-      _moisAffiche = DateTime(
-        maintenant.year,
-        maintenant.month,
-      );
+      _moisAffiche = DateTime(maintenant.year, maintenant.month);
     }
   }
 
@@ -65,17 +58,12 @@ class _CalendrierDisponibilitesState
   bool _estDeclare(DateTime date) {
     final cle = _cleJour(date);
 
-    return widget.joursDeclares.any(
-      (jour) => jour.valeur == cle,
-    );
+    return widget.joursDeclares.any((jour) => jour.valeur == cle);
   }
 
   void _changerMois(int decalage) {
     setState(() {
-      _moisAffiche = DateTime(
-        _moisAffiche.year,
-        _moisAffiche.month + decalage,
-      );
+      _moisAffiche = DateTime(_moisAffiche.year, _moisAffiche.month + decalage);
       _jourSelectionne = null;
     });
   }
@@ -84,10 +72,7 @@ class _CalendrierDisponibilitesState
   Widget build(BuildContext context) {
     final localisations = MaterialLocalizations.of(context);
 
-    final premierJour = DateTime(
-      _moisAffiche.year,
-      _moisAffiche.month,
-    );
+    final premierJour = DateTime(_moisAffiche.year, _moisAffiche.month);
 
     final nombreJours = DateTime(
       _moisAffiche.year,
@@ -102,10 +87,7 @@ class _CalendrierDisponibilitesState
     // On réorganise pour commencer par lundi.
     final joursSemaine = localisations.narrowWeekdays;
 
-    final entetes = [
-      ...joursSemaine.sublist(1),
-      joursSemaine.first,
-    ];
+    final entetes = [...joursSemaine.sublist(1), joursSemaine.first];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -161,8 +143,7 @@ class _CalendrierDisponibilitesState
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: casesAvantPremierJour + nombreJours,
-          gridDelegate:
-              const SliverGridDelegateWithFixedCrossAxisCount(
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 7,
             mainAxisSpacing: 4,
             crossAxisSpacing: 4,
@@ -172,8 +153,7 @@ class _CalendrierDisponibilitesState
               return const SizedBox.shrink();
             }
 
-            final numeroJour =
-                index - casesAvantPremierJour + 1;
+            final numeroJour = index - casesAvantPremierJour + 1;
 
             final date = DateTime(
               _moisAffiche.year,
@@ -198,8 +178,8 @@ class _CalendrierDisponibilitesState
                 color: selectionne
                     ? SallioColors.primary
                     : declare
-                        ? const Color(0xFFFFF0DC)
-                        : Colors.white,
+                    ? const Color(0xFFFFF0DC)
+                    : Colors.white,
                 borderRadius: BorderRadius.circular(9),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(9),
@@ -242,15 +222,9 @@ class _CalendrierDisponibilitesState
 
         Row(
           children: [
-            const Icon(
-              Icons.circle,
-              size: 10,
-              color: Color(0xFFB84A00),
-            ),
+            const Icon(Icons.circle, size: 10, color: Color(0xFFB84A00)),
             const SizedBox(width: 8),
-            Expanded(
-              child: Text(widget.libelleDeclare),
-            ),
+            Expanded(child: Text(widget.libelleDeclare)),
           ],
         ),
 
@@ -268,9 +242,7 @@ class _CalendrierDisponibilitesState
         else
           Text(
             widget.libelleInconnu,
-            style: const TextStyle(
-              color: Color(0xFF6B7280),
-            ),
+            style: const TextStyle(color: Color(0xFF6B7280)),
           ),
       ],
     );
