@@ -88,7 +88,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Villes phares'), findsOneWidget);
+    expect(find.text('Populaire steden'), findsOneWidget);
     expect(find.text('Geen zalen gepubliceerd'), findsOneWidget);
     expect(find.text('Aucune salle publiée'), findsNothing);
   });
