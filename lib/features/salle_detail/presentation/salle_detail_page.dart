@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/theme/sallio_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -18,14 +19,13 @@ class SalleDetailPage extends StatelessWidget {
   final ValueChanged<Salle> onReserver;
   final List<JourReservation> joursDeclares;
 
-  String _formaterPrix(int centimes) {
-    final euros = centimes / 100;
+  String _formaterPrix(BuildContext context, int centimes) {
+    final locale = Localizations.localeOf(context).toString();
 
-    if (centimes % 100 == 0) {
-      return '${euros.toStringAsFixed(0)} €';
-    }
-
-    return '${euros.toStringAsFixed(2).replaceAll('.', ',')} €';
+    return NumberFormat.simpleCurrency(
+      locale: locale,
+      name: 'EUR',
+    ).format(centimes / 100);
   }
 
   @override
@@ -47,7 +47,6 @@ class SalleDetailPage extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 children: [
                   // PHOTO : emplacement provisoire.
-                  // Le modèle Salle n'a pas encore de photos.
                   ClipRRect(
                     borderRadius: BorderRadius.circular(16),
                     child: AspectRatio(
@@ -76,7 +75,7 @@ class SalleDetailPage extends StatelessWidget {
 
                   const SizedBox(height: 22),
 
-                  // NOM DE LA SALLE
+                  // NOM
                   Text(
                     salle.nom,
                     style: const TextStyle(
@@ -124,7 +123,7 @@ class SalleDetailPage extends StatelessWidget {
 
                   const SizedBox(height: 20),
 
-                  // PRIX
+                  // PRIX LOCALISÉ
                   Text(
                     textes.detailPricePerDay,
                     style: const TextStyle(
@@ -133,7 +132,7 @@ class SalleDetailPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 5),
-                  Text(_formaterPrix(salle.prixJournalierEnCentimes)),
+                  Text(_formaterPrix(context, salle.prixJournalierEnCentimes)),
 
                   const SizedBox(height: 24),
 
@@ -169,49 +168,50 @@ class SalleDetailPage extends StatelessWidget {
                   const SizedBox(height: 12),
 
                   // CALENDRIER
-                  // Les points orange identifient les dates
-                  // renseignées, pas les dates libres.
                   CalendrierDisponibilites(
                     joursDeclares: joursDeclares,
                     libelleDeclare: textes.detailDeclaredDates,
                     libelleInconnu: textes.detailAvailabilityUnknown,
+                    libelleNonRenseigne: textes.detailAvailabilityNotProvided,
                   ),
 
-                  const SizedBox(height: 16),
-
-                  // INFORMATION SUR LE STATUT
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFFF6E8),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFE0A253)),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Icon(
-                          Icons.help_outline,
-                          color: Color(0xFF8A4700),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            textes.detailAvailabilityUnknown,
-                            style: const TextStyle(
-                              color: Color(0xFF8A4700),
-                              fontWeight: FontWeight.bold,
+                  // Message explicatif uniquement lorsque
+                  // des dates sont renseignées.
+                  //
+                  // Sans date, le calendrier affiche déjà
+                  // "Disponibilités non renseignées".
+                  if (joursDeclares.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFF6E8),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: const Color(0xFFE0A253)),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(
+                            Icons.help_outline,
+                            color: Color(0xFF8A4700),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              textes.detailAvailabilityUnknown,
+                              style: const TextStyle(
+                                color: Color(0xFF8A4700),
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
+                  ],
 
-                  // La liste de Chips a été supprimée :
-                  // les dates sont déjà indiquées
-                  // directement dans le calendrier.
                   const SizedBox(height: 24),
                 ],
               ),

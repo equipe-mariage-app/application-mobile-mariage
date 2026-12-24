@@ -74,6 +74,7 @@
   "detailNoDescription": "Geen beschrijving beschikbaar.",
   "detailAvailability": "Beschikbaarheid",
   "detailAvailabilityUnknown": "Beschikbaarheid onbekend",
+  "detailAvailabilityNotProvided": "Beschikbaarheid niet opgegeven",
   "detailDeclaredDates": "Ingevoerde datums — beschikbaarheid nog te bevestigen",
   "detailBook": "Reserveren",
   "detailLoadError": "Deze zaal kan niet worden geladen.",
