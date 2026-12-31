@@ -238,7 +238,7 @@ class _FormulaireSallePageState extends ConsumerState<FormulaireSallePage> {
     final date = await showDatePicker(
       context: context,
       initialDate: maintenant,
-      firstDate: DateTime(2000),
+      firstDate: DateTime(maintenant.year, maintenant.month, maintenant.day),
       lastDate: DateTime(2100),
     );
 
