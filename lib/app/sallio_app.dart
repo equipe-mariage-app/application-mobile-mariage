@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/theme/sallio_theme.dart';
 import '../core/widgets/sallio_bottom_navigation.dart';
+import '../features/carte/presentation/carte_evenements_page.dart';
 import '../features/catalogue/presentation/catalogue_page.dart';
 import '../features/mes_salles/presentation/mes_salles_page.dart';
 import '../features/profil/presentation/parametres_options_page.dart';
@@ -104,8 +105,8 @@ class _SallioHomeState extends State<_SallioHome> {
             onParametres: _ouvrirParametres,
           ),
 
-          // Vue provisoire de l'onglet Événements (#47).
-          const HistoriqueReservationsPage(),
+          // Feature #55 : Carte / Événements.
+          const CarteEvenementsPage(),
 
           ParametresOptionsPage(onPublierSalle: _ouvrirMesSalles),
         ],

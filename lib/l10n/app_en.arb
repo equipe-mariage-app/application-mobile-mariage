@@ -180,5 +180,18 @@
   "profilePublicIntro": "This is a preview of your public profile information.",
   "profilePublicTitle": "My public profile",
   "profileTermsDetails": "Sallio\u0027s official terms and conditions must be approved by the team before publication. This text is provisional and is not a contractual document.",
-  "profileTermsProvisional": "Terms and conditions in preparation"
+  "profileTermsProvisional": "Terms and conditions in preparation",
+  "mapAvailableVenues": "Available venues in Belgium",
+  "mapClearSearch": "Clear search",
+  "mapNoResults": "No venues match your search.",
+  "mapPlanningDescription": "Explore the map and find available venues in Belgium.",
+  "mapPlanningTitle": "Plan your next event",
+  "mapSearchHint": "Belgium · Venues nearby",
+  "mapSelectedVenue": "Selected venue",
+  "mapShowAll": "Show all",
+  "mapShowFullMap": "View full map",
+  "mapLocateMe": "Locate me",
+  "mapLocationUnavailable": "Location unavailable or permission denied. You can still use the map.",
+  "mapMyPosition": "My location",
+  "mapPositionsError": "Unable to load venue locations."
 }

@@ -204,5 +204,18 @@
   "profilePublicIntro": "Voici l\u0027aperçu des informations publiques de votre profil.",
   "profilePublicTitle": "Mon profil public",
   "profileTermsDetails": "Les conditions générales officielles de Sallio doivent être validées par l\u0027équipe avant leur publication. Ce texte est provisoire et ne constitue pas un document contractuel.",
-  "profileTermsProvisional": "Conditions générales en préparation"
+  "profileTermsProvisional": "Conditions générales en préparation",
+  "mapAvailableVenues": "Salles disponibles en Belgique",
+  "mapClearSearch": "Effacer la recherche",
+  "mapNoResults": "Aucune salle ne correspond à cette recherche.",
+  "mapPlanningDescription": "Explorez la carte et retrouvez les salles disponibles en Belgique.",
+  "mapPlanningTitle": "Planifiez votre prochain événement",
+  "mapSearchHint": "Belgique · Salles à proximité",
+  "mapSelectedVenue": "Salle sélectionnée",
+  "mapShowAll": "Tout voir",
+  "mapShowFullMap": "Voir la carte complète",
+  "mapLocateMe": "Me localiser",
+  "mapLocationUnavailable": "Position indisponible ou autorisation refusée. Vous pouvez continuer à utiliser la carte.",
+  "mapMyPosition": "Ma position",
+  "mapPositionsError": "Impossible de charger les positions des salles."
 }

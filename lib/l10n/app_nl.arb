@@ -180,5 +180,18 @@
   "profilePublicIntro": "Dit is een voorbeeld van de openbare gegevens van uw profiel.",
   "profilePublicTitle": "Mijn openbaar profiel",
   "profileTermsDetails": "De officiële algemene voorwaarden van Sallio moeten vóór publicatie door het team worden goedgekeurd. Deze tekst is voorlopig en vormt geen contractueel document.",
-  "profileTermsProvisional": "Algemene voorwaarden in voorbereiding"
+  "profileTermsProvisional": "Algemene voorwaarden in voorbereiding",
+  "mapAvailableVenues": "Beschikbare zalen in België",
+  "mapClearSearch": "Zoekopdracht wissen",
+  "mapNoResults": "Geen zalen gevonden voor deze zoekopdracht.",
+  "mapPlanningDescription": "Verken de kaart en ontdek beschikbare zalen in België.",
+  "mapPlanningTitle": "Plan je volgende evenement",
+  "mapSearchHint": "België · Zalen in de buurt",
+  "mapSelectedVenue": "Geselecteerde zaal",
+  "mapShowAll": "Alles bekijken",
+  "mapShowFullMap": "Volledige kaart bekijken",
+  "mapLocateMe": "Mijn locatie tonen",
+  "mapLocationUnavailable": "Locatie niet beschikbaar of toestemming geweigerd. U kunt de kaart blijven gebruiken.",
+  "mapMyPosition": "Mijn locatie",
+  "mapPositionsError": "Kan de locaties van de zalen niet laden."
 }
