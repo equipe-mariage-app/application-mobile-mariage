@@ -163,5 +163,22 @@
   "helpQuestionAccount": "Hoe wijzig ik mijn persoonlijke gegevens?",
   "helpQuestionBooking": "Hoe reserveer ik een zaal?",
   "helpQuestionContact": "Hoe neem ik contact op met de ondersteuning?",
-  "helpQuestionVenue": "Hoe publiceer ik mijn zaal?"
+  "helpQuestionVenue": "Hoe publiceer ik mijn zaal?",
+  "profileEditDemoNotice": "Demomodus: wijzigingen worden niet op de server opgeslagen en verdwijnen na het herstarten.",
+  "profileEditDemoSaved": "Profiel opgeslagen in het geheugen (demomodus).",
+  "profileEditEmail": "E-mailadres",
+  "profileEditFirstName": "Voornaam",
+  "profileEditInvalidEmail": "Voer een geldig e-mailadres in.",
+  "profileEditLastName": "Achternaam",
+  "profileEditRequired": "Dit veld is verplicht.",
+  "profileEditSave": "Opslaan",
+  "profileEditTitle": "Mijn profiel bewerken",
+  "profileOwnerRole": "Verhuurder",
+  "profilePrivacyDetails": "De procedures voor toegang tot persoonsgegevens en verzoeken om accountverwijdering worden bepaald en geïntegreerd in issue #38. Via deze pagina wordt geen echt inzage- of verwijderingsverzoek uitgevoerd.",
+  "profilePrivacyProvisional": "Voorlopige privacyinformatie",
+  "profilePublicDemoNotice": "Demovoorbeeld: dit profiel is nog niet gepubliceerd en is niet toegankelijk voor andere gebruikers.",
+  "profilePublicIntro": "Dit is een voorbeeld van de openbare gegevens van uw profiel.",
+  "profilePublicTitle": "Mijn openbaar profiel",
+  "profileTermsDetails": "De officiële algemene voorwaarden van Sallio moeten vóór publicatie door het team worden goedgekeurd. Deze tekst is voorlopig en vormt geen contractueel document.",
+  "profileTermsProvisional": "Algemene voorwaarden in voorbereiding"
 }

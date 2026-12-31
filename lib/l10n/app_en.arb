@@ -163,5 +163,22 @@
   "helpQuestionAccount": "How can I edit my personal information?",
   "helpQuestionBooking": "How do I book a venue?",
   "helpQuestionContact": "How do I contact support?",
-  "helpQuestionVenue": "How do I publish my venue?"
+  "helpQuestionVenue": "How do I publish my venue?",
+  "profileEditDemoNotice": "Demo mode: changes are not saved to the server and disappear after restart.",
+  "profileEditDemoSaved": "Profile saved in memory (demo mode).",
+  "profileEditEmail": "Email address",
+  "profileEditFirstName": "First name",
+  "profileEditInvalidEmail": "Enter a valid email address.",
+  "profileEditLastName": "Last name",
+  "profileEditRequired": "This field is required.",
+  "profileEditSave": "Save",
+  "profileEditTitle": "Edit my profile",
+  "profileOwnerRole": "Venue owner",
+  "profilePrivacyDetails": "The procedures for accessing personal data and requesting account deletion will be defined and integrated as part of issue #38. No real data access request or deletion is performed from this page.",
+  "profilePrivacyProvisional": "Provisional privacy information",
+  "profilePublicDemoNotice": "Demo preview: this profile is not yet published or accessible to other users.",
+  "profilePublicIntro": "This is a preview of your public profile information.",
+  "profilePublicTitle": "My public profile",
+  "profileTermsDetails": "Sallio\u0027s official terms and conditions must be approved by the team before publication. This text is provisional and is not a contractual document.",
+  "profileTermsProvisional": "Terms and conditions in preparation"
 }

@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/sallio_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../domain/profil_utilisateur.dart';
+import 'profil_providers.dart';
 
-/// Écran 9 du draw.io : Profil.
-///
-/// Le nom et le rôle sont provisoires tant que la session
-/// et le profil utilisateur (#9 et #35) ne sont pas intégrés.
-class ProfilPage extends StatelessWidget {
+class ProfilPage extends ConsumerWidget {
   const ProfilPage({
     super.key,
     required this.onHistorique,
@@ -21,232 +20,144 @@ class ProfilPage extends StatelessWidget {
   final VoidCallback onDevenirProprietaire;
   final VoidCallback onParametres;
 
-  static const _bleu = SallioColors.primary;
-  static const _orange = SallioColors.accent;
-
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final textes = AppLocalizations.of(context);
+    final profilAsync = ref.watch(profilUtilisateurProvider);
 
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(24, 28, 24, 28),
+        padding: const EdgeInsets.all(20),
         children: [
-          // TITRE
+          const SizedBox(height: 12),
           Text(
             textes.navProfile,
             style: const TextStyle(
-              color: _bleu,
-              fontSize: 27,
-              fontWeight: FontWeight.bold,
+              color: SallioColors.primary,
+              fontSize: 26,
+              fontWeight: FontWeight.w800,
             ),
           ),
-
           const SizedBox(height: 24),
 
-          // CARTE IDENTITÉ : MARCIN TZNADel
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: _decorationCarte(ombre: true),
-            child: Row(
-              children: [
-                // Avatar M
-                const CircleAvatar(
-                  radius: 32,
-                  backgroundColor: _bleu,
-                  child: Text(
-                    'M',
-                    style: TextStyle(
-                      fontSize: 25,
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-
-                const SizedBox(width: 14),
-
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'Marcin Tznadel',
-                        style: TextStyle(
-                          color: _bleu,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
-                      ),
-
-                      const SizedBox(height: 7),
-
-                      // Badge du rôle
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 15,
-                          vertical: 5,
-                        ),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFFF7ED),
-                          border: Border.all(color: _orange),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          textes.profileClientRole,
-                          style: const TextStyle(
-                            color: Color(0xFF9A4300),
-                            fontSize: 12,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+          profilAsync.when(
+            loading: () => const Card(
+              child: Padding(
+                padding: EdgeInsets.all(28),
+                child: Center(child: CircularProgressIndicator()),
+              ),
             ),
+            error: (erreur, stackTrace) => Card(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  children: [
+                    Text(textes.reservationErrorGeneric),
+                    const SizedBox(height: 12),
+                    TextButton(
+                      onPressed: () {
+                        ref.invalidate(profilUtilisateurProvider);
+                      },
+                      child: Text(textes.ownerRetry),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            data: (profil) => _CarteIdentite(profil: profil),
           ),
 
-          const SizedBox(height: 16),
+          const SizedBox(height: 22),
 
-          // HISTORIQUE ET CONTACTS
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child: _CarteAcces(
-                  icone: Icons.calendar_month_outlined,
-                  libelle: textes.reservationHistoryTitle,
+                  icone: Icons.history,
+                  titre: textes.reservationHistoryTitle,
                   onTap: onHistorique,
                 ),
               ),
-
               const SizedBox(width: 12),
-
               Expanded(
                 child: _CarteAcces(
-                  icone: Icons.people_alt_outlined,
-                  libelle: textes.profileContacts,
-                  couleurIcone: const Color(0xFF6B3FA0),
+                  icone: Icons.contacts_outlined,
+                  titre: textes.profileContacts,
                   onTap: onContacts,
                 ),
               ),
             ],
           ),
 
-          const SizedBox(height: 18),
+          const SizedBox(height: 22),
 
-          // ENCart : DEVENIR PROPRIÉTAIRE
           Material(
-            color: _bleu,
+            color: SallioColors.primary,
             borderRadius: BorderRadius.circular(16),
             child: InkWell(
               onTap: onDevenirProprietaire,
               borderRadius: BorderRadius.circular(16),
               child: Padding(
                 padding: const EdgeInsets.all(20),
-                child: Column(
+                child: Row(
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                textes.profileBecomeOwner,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 18,
-                                ),
-                              ),
-
-                              const SizedBox(height: 4),
-
-                              Text(
-                                textes.profileOwnerSubtitle,
-                                style: const TextStyle(
-                                  color: Color(0xFFFFB066),
-                                  fontSize: 13,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        const SizedBox(width: 12),
-
-                        const CircleAvatar(
-                          radius: 34,
-                          backgroundColor: _orange,
-                          child: Icon(
-                            Icons.account_balance_outlined,
-                            color: _bleu,
-                            size: 31,
-                          ),
-                        ),
-                      ],
+                    const Icon(
+                      Icons.storefront_outlined,
+                      color: SallioColors.accent,
+                      size: 32,
                     ),
-
-                    const SizedBox(height: 20),
-
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: const BoxDecoration(
-                          color: _orange,
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.arrow_forward,
-                          color: Colors.white,
-                        ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            textes.profileBecomeOwner,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 17,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            textes.profileOwnerSubtitle,
+                            style: const TextStyle(
+                              color: Colors.white70,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
                       ),
+                    ),
+                    const Icon(
+                      Icons.arrow_forward_ios,
+                      color: Colors.white,
+                      size: 17,
                     ),
                   ],
                 ),
               ),
+            ),
+          ),
+
+          const SizedBox(height: 22),
+
+          Card(
+            color: SallioColors.surface,
+            child: ListTile(
+              leading: const Icon(
+                Icons.settings_outlined,
+                color: SallioColors.primary,
+              ),
+              title: Text(textes.profileAccountSettings),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: onParametres,
             ),
           ),
 
           const SizedBox(height: 18),
 
-          // PARAMÈTRES DU COMPTE
-          Material(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            child: InkWell(
-              onTap: onParametres,
-              borderRadius: BorderRadius.circular(12),
-              child: Container(
-                constraints: const BoxConstraints(minHeight: 62),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 14,
-                ),
-                decoration: _decorationCarte(),
-                child: Row(
-                  children: [
-                    const Icon(Icons.settings_outlined, size: 20),
-
-                    const SizedBox(width: 12),
-
-                    Expanded(child: Text(textes.profileAccountSettings)),
-
-                    const Icon(Icons.chevron_right),
-                  ],
-                ),
-              ),
-            ),
-          ),
-
-          const SizedBox(height: 16),
-
-          // AVERTISSEMENT : DONNÉES DE DÉMONSTRATION
           Text(
             textes.profileDemoIdentity,
             textAlign: TextAlign.center,
@@ -256,67 +167,99 @@ class ProfilPage extends StatelessWidget {
       ),
     );
   }
+}
 
-  static BoxDecoration _decorationCarte({bool ombre = false}) {
-    return BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(12),
-      border: Border.all(color: const Color(0xFFE5E7EB)),
-      boxShadow: ombre
-          ? const [
-              BoxShadow(
-                color: Color(0x22000000),
-                blurRadius: 5,
-                offset: Offset(0, 3),
+class _CarteIdentite extends StatelessWidget {
+  const _CarteIdentite({required this.profil});
+
+  final ProfilUtilisateur profil;
+
+  @override
+  Widget build(BuildContext context) {
+    final textes = AppLocalizations.of(context);
+
+    return Card(
+      color: SallioColors.surface,
+      child: Padding(
+        padding: const EdgeInsets.all(22),
+        child: Column(
+          children: [
+            CircleAvatar(
+              radius: 34,
+              backgroundColor: SallioColors.primary,
+              child: Text(
+                profil.initiale,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 30,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ]
-          : null,
+            ),
+            const SizedBox(height: 14),
+            Text(
+              profil.nomComplet,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFF1E6),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(
+                profil.estProprietaire
+                    ? textes.profileOwnerRole
+                    : textes.profileClientRole,
+                style: const TextStyle(
+                  color: SallioColors.accent,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
 
-/// Carte d'accès réutilisée pour Historique et Contacts.
 class _CarteAcces extends StatelessWidget {
   const _CarteAcces({
     required this.icone,
-    required this.libelle,
+    required this.titre,
     required this.onTap,
-    this.couleurIcone = SallioColors.primary,
   });
 
   final IconData icone;
-  final String libelle;
+  final String titre;
   final VoidCallback onTap;
-  final Color couleurIcone;
 
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(12),
+      color: SallioColors.surface,
+      borderRadius: BorderRadius.circular(14),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(14),
         child: Container(
-          constraints: const BoxConstraints(minHeight: 102),
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            border: Border.all(color: const Color(0xFFE5E7EB)),
-            borderRadius: BorderRadius.circular(12),
-          ),
+          constraints: const BoxConstraints(minHeight: 116),
+          padding: const EdgeInsets.all(14),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icone, color: couleurIcone, size: 25),
-
-              const SizedBox(height: 6),
-
+              Icon(icone, color: SallioColors.primary, size: 30),
+              const SizedBox(height: 12),
               Text(
-                libelle,
+                titre,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: SallioColors.primary,
                   fontSize: 13,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ],

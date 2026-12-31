@@ -3,6 +3,18 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/sallio_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import 'centre_aide_page.dart';
+import 'modifier_profil_page.dart';
+import 'page_information_page.dart';
+import 'profil_public_page.dart';
+
+enum _VueParametres {
+  menu,
+  modificationProfil,
+  aide,
+  profilPublic,
+  confidentialite,
+  conditions,
+}
 
 class ParametresOptionsPage extends StatefulWidget {
   const ParametresOptionsPage({super.key, required this.onPublierSalle});
@@ -14,7 +26,19 @@ class ParametresOptionsPage extends StatefulWidget {
 }
 
 class _ParametresOptionsPageState extends State<ParametresOptionsPage> {
-  bool _afficherAide = false;
+  _VueParametres _vue = _VueParametres.menu;
+
+  void _ouvrir(_VueParametres vue) {
+    setState(() {
+      _vue = vue;
+    });
+  }
+
+  void _retourMenu() {
+    setState(() {
+      _vue = _VueParametres.menu;
+    });
+  }
 
   void _indisponible() {
     final textes = AppLocalizations.of(context);
@@ -26,18 +50,42 @@ class _ParametresOptionsPageState extends State<ParametresOptionsPage> {
 
   @override
   Widget build(BuildContext context) {
-    if (_afficherAide) {
-      return CentreAidePage(
-        onRetour: () {
-          setState(() {
-            _afficherAide = false;
-          });
-        },
-      );
-    }
-
     final textes = AppLocalizations.of(context);
 
+    switch (_vue) {
+      case _VueParametres.modificationProfil:
+        return ModifierProfilPage(onRetour: _retourMenu);
+
+      case _VueParametres.aide:
+        return CentreAidePage(onRetour: _retourMenu);
+
+      case _VueParametres.profilPublic:
+        return ProfilPublicPage(onRetour: _retourMenu);
+
+      case _VueParametres.confidentialite:
+        return PageInformationPage(
+          titre: textes.settingsPrivacy,
+          introduction: textes.profilePrivacyProvisional,
+          details: textes.profilePrivacyDetails,
+          icone: Icons.privacy_tip_outlined,
+          onRetour: _retourMenu,
+        );
+
+      case _VueParametres.conditions:
+        return PageInformationPage(
+          titre: textes.settingsTerms,
+          introduction: textes.profileTermsProvisional,
+          details: textes.profileTermsDetails,
+          icone: Icons.description_outlined,
+          onRetour: _retourMenu,
+        );
+
+      case _VueParametres.menu:
+        return _construireMenu(context, textes);
+    }
+  }
+
+  Widget _construireMenu(BuildContext context, AppLocalizations textes) {
     return SafeArea(
       child: ListView(
         padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
@@ -52,7 +100,6 @@ class _ParametresOptionsPageState extends State<ParametresOptionsPage> {
           ),
           const SizedBox(height: 24),
 
-          // Mise en avant : publier une salle.
           Material(
             color: const Color(0xFFFFF3E9),
             borderRadius: BorderRadius.circular(12),
@@ -101,35 +148,32 @@ class _ParametresOptionsPageState extends State<ParametresOptionsPage> {
               ),
             ),
           ),
+
           const SizedBox(height: 18),
 
           _LigneOption(
             icone: Icons.person,
             couleur: const Color(0xFF665093),
             titre: textes.profileAccountSettings,
-            onTap: _indisponible,
+            onTap: () => _ouvrir(_VueParametres.modificationProfil),
           ),
           _LigneOption(
             icone: Icons.help_outline,
             couleur: const Color(0xFFE44470),
             titre: textes.settingsHelpCenter,
-            onTap: () {
-              setState(() {
-                _afficherAide = true;
-              });
-            },
+            onTap: () => _ouvrir(_VueParametres.aide),
           ),
           _LigneOption(
             icone: Icons.public,
             couleur: const Color(0xFF53616D),
             titre: textes.settingsPublicProfile,
-            onTap: _indisponible,
+            onTap: () => _ouvrir(_VueParametres.profilPublic),
           ),
           _LigneOption(
             icone: Icons.lock_outline,
             couleur: const Color(0xFFDC9C30),
             titre: textes.settingsPrivacy,
-            onTap: _indisponible,
+            onTap: () => _ouvrir(_VueParametres.confidentialite),
           ),
           _LigneOption(
             icone: Icons.card_giftcard,
@@ -141,10 +185,11 @@ class _ParametresOptionsPageState extends State<ParametresOptionsPage> {
             icone: Icons.description_outlined,
             couleur: const Color(0xFF8995A5),
             titre: textes.settingsTerms,
-            onTap: _indisponible,
+            onTap: () => _ouvrir(_VueParametres.conditions),
           ),
 
           const SizedBox(height: 14),
+
           ListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: 8),
             leading: const Icon(
@@ -160,6 +205,7 @@ class _ParametresOptionsPageState extends State<ParametresOptionsPage> {
                 fontWeight: FontWeight.w600,
               ),
             ),
+            // La déconnexion réelle appartient à #9.
             onTap: _indisponible,
           ),
         ],

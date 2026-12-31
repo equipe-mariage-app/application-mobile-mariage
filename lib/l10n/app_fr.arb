@@ -187,5 +187,22 @@
   "helpQuestionAccount": "Comment modifier mes informations personnelles ?",
   "helpQuestionBooking": "Comment réserver une salle ?",
   "helpQuestionContact": "Comment contacter l\u0027assistance ?",
-  "helpQuestionVenue": "Comment publier ma salle ?"
+  "helpQuestionVenue": "Comment publier ma salle ?",
+  "profileEditDemoNotice": "Mode démonstration : les modifications ne sont pas enregistrées sur le serveur et disparaissent au redémarrage.",
+  "profileEditDemoSaved": "Profil enregistré en mémoire (mode démonstration).",
+  "profileEditEmail": "Adresse e-mail",
+  "profileEditFirstName": "Prénom",
+  "profileEditInvalidEmail": "Saisissez une adresse e-mail valide.",
+  "profileEditLastName": "Nom",
+  "profileEditRequired": "Ce champ est obligatoire.",
+  "profileEditSave": "Enregistrer",
+  "profileEditTitle": "Modifier mon profil",
+  "profileOwnerRole": "Propriétaire",
+  "profilePrivacyDetails": "Les modalités d\u0027accès aux données personnelles et de demande de suppression de compte seront définies et intégrées dans l\u0027issue #38. Aucune demande d\u0027accès ni suppression réelle n\u0027est effectuée depuis cette page.",
+  "profilePrivacyProvisional": "Informations provisoires sur la confidentialité",
+  "profilePublicDemoNotice": "Aperçu de démonstration : ce profil n\u0027est pas encore publié ni accessible aux autres utilisateurs.",
+  "profilePublicIntro": "Voici l\u0027aperçu des informations publiques de votre profil.",
+  "profilePublicTitle": "Mon profil public",
+  "profileTermsDetails": "Les conditions générales officielles de Sallio doivent être validées par l\u0027équipe avant leur publication. Ce texte est provisoire et ne constitue pas un document contractuel.",
+  "profileTermsProvisional": "Conditions générales en préparation"
 }
