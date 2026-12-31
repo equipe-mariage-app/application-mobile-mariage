@@ -141,5 +141,16 @@
   "profileClientRole": "Klant",
   "profileContacts": "Contacten",
   "profileDemoIdentity": "Demoprofiel: aanmelden en accountgegevens worden later gekoppeld.",
-  "profileOwnerSubtitle": "Verdien geld met uw zaal"
+  "profileOwnerSubtitle": "Verdien geld met uw zaal",
+  "settingsPublishVenueSubtitle": "Verdien geld met uw ruimte in enkele minuten",
+  "settingsDemoNotice": "Sommige opties worden beschikbaar zodra de accountdiensten zijn gekoppeld.",
+  "settingsHelpCenter": "Helpcentrum \u0026 FAQ",
+  "settingsLogout": "Afmelden",
+  "settingsPrivacy": "Privacy \u0026 AVG",
+  "settingsPublicProfile": "Mijn openbaar profiel bekijken",
+  "settingsPublishVenue": "Een nieuwe zaal publiceren",
+  "settingsReferOwner": "Een zaalverhuurder uitnodigen",
+  "settingsSubtitle": "Beheer uw account en voorkeuren.",
+  "settingsTerms": "Algemene voorwaarden",
+  "settingsTitle": "Instellingen \u0026 Opties"
 }

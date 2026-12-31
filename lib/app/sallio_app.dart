@@ -4,6 +4,7 @@ import '../core/theme/sallio_theme.dart';
 import '../core/widgets/sallio_bottom_navigation.dart';
 import '../features/catalogue/presentation/catalogue_page.dart';
 import '../features/mes_salles/presentation/mes_salles_page.dart';
+import '../features/profil/presentation/parametres_options_page.dart';
 import '../features/profil/presentation/profil_page.dart';
 import '../features/reservation/presentation/historique_reservations_page.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -33,6 +34,7 @@ class _SallioHome extends StatefulWidget {
 
 class _SallioHomeState extends State<_SallioHome> {
   SallioTab _ongletActuel = SallioTab.explorer;
+  bool _afficherParametres = false;
 
   void _ouvrirMesSalles() {
     Navigator.of(
@@ -48,7 +50,14 @@ class _SallioHomeState extends State<_SallioHome> {
     );
   }
 
-  void _ouvrirContacts() {
+  void _ouvrirParametres() {
+    setState(() {
+      _ongletActuel = SallioTab.profil;
+      _afficherParametres = true;
+    });
+  }
+
+  void _afficherIndisponible() {
     final textes = AppLocalizations.of(context);
 
     ScaffoldMessenger.of(context)
@@ -56,13 +65,20 @@ class _SallioHomeState extends State<_SallioHome> {
       ..showSnackBar(SnackBar(content: Text(textes.screenUnavailable)));
   }
 
-  void _ouvrirParametres() {
-    // L'écran 10 du draw.io sera développé ensuite.
-    final textes = AppLocalizations.of(context);
+  void _changerOnglet(SallioTab onglet) {
+    if (onglet == SallioTab.explorer ||
+        onglet == SallioTab.profil ||
+        onglet == SallioTab.evenements) {
+      setState(() {
+        _ongletActuel = onglet;
 
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(textes.screenUnavailable)));
+        // Un clic sur Profil ramène toujours au profil.
+        _afficherParametres = false;
+      });
+      return;
+    }
+
+    _afficherIndisponible();
   }
 
   @override
@@ -70,7 +86,7 @@ class _SallioHomeState extends State<_SallioHome> {
     final textes = AppLocalizations.of(context);
 
     final index = switch (_ongletActuel) {
-      SallioTab.profil => 1,
+      SallioTab.profil => _afficherParametres ? 3 : 1,
       SallioTab.evenements => 2,
       _ => 0,
     };
@@ -81,17 +97,17 @@ class _SallioHomeState extends State<_SallioHome> {
         children: [
           const CataloguePage(),
 
-          // Nouveau Profil de #57 : Marcin Tznadel.
           ProfilPage(
             onHistorique: _ouvrirHistorique,
-            onContacts: _ouvrirContacts,
+            onContacts: _afficherIndisponible,
             onDevenirProprietaire: _ouvrirMesSalles,
             onParametres: _ouvrirParametres,
           ),
 
-          // Accès provisoire à l'historique depuis
-          // Événements, conservé depuis #47.
+          // Vue provisoire de l'onglet Événements (#47).
           const HistoriqueReservationsPage(),
+
+          ParametresOptionsPage(onPublierSalle: _ouvrirMesSalles),
         ],
       ),
       bottomNavigationBar: SallioBottomNavigation(
@@ -104,20 +120,7 @@ class _SallioHomeState extends State<_SallioHome> {
         messagesLabel: textes.navMessages,
         mesSallesLabel: textes.navMyVenues,
         profilLabel: textes.navProfile,
-        onTabSelected: (onglet) {
-          if (onglet == SallioTab.explorer ||
-              onglet == SallioTab.profil ||
-              onglet == SallioTab.evenements) {
-            setState(() {
-              _ongletActuel = onglet;
-            });
-            return;
-          }
-
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text(textes.screenUnavailable)));
-        },
+        onTabSelected: _changerOnglet,
       ),
     );
   }

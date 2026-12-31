@@ -165,5 +165,16 @@
   "profileClientRole": "Client",
   "profileContacts": "Contacts",
   "profileDemoIdentity": "Profil de démonstration : connexion et données du compte à intégrer.",
-  "profileOwnerSubtitle": "Rentabilisez votre salle"
+  "profileOwnerSubtitle": "Rentabilisez votre salle",
+  "settingsPublishVenueSubtitle": "Rentabilisez votre espace en quelques minutes",
+  "settingsDemoNotice": "Certaines options seront disponibles après l\u0027intégration du compte et des services.",
+  "settingsHelpCenter": "Centre d\u0027aide \u0026 FAQ",
+  "settingsLogout": "Déconnexion",
+  "settingsPrivacy": "Confidentialité \u0026 RGPD",
+  "settingsPublicProfile": "Voir mon profil public",
+  "settingsPublishVenue": "Publier une nouvelle salle",
+  "settingsReferOwner": "Parrainer un propriétaire",
+  "settingsSubtitle": "Gérez votre compte et vos préférences.",
+  "settingsTerms": "Conditions générales",
+  "settingsTitle": "Paramètres \u0026 Options"
 }

@@ -141,5 +141,16 @@
   "profileClientRole": "Client",
   "profileContacts": "Contacts",
   "profileDemoIdentity": "Demo profile: sign-in and account data are not yet connected.",
-  "profileOwnerSubtitle": "Earn from your venue"
+  "profileOwnerSubtitle": "Earn from your venue",
+  "settingsPublishVenueSubtitle": "Earn from your space in just a few minutes",
+  "settingsDemoNotice": "Some options will become available when account services are connected.",
+  "settingsHelpCenter": "Help Center \u0026 FAQ",
+  "settingsLogout": "Log out",
+  "settingsPrivacy": "Privacy \u0026 GDPR",
+  "settingsPublicProfile": "View my public profile",
+  "settingsPublishVenue": "Publish a new venue",
+  "settingsReferOwner": "Refer a venue owner",
+  "settingsSubtitle": "Manage your account and preferences.",
+  "settingsTerms": "Terms and conditions",
+  "settingsTitle": "Settings \u0026 Options"
 }
