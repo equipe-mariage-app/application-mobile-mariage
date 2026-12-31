@@ -159,5 +159,11 @@
   "reservationStatusRejected": "Refusée",
   "reservationToday": "Aujourd\u0027hui",
   "reservationUpcoming": "À venir",
-  "reservationViewHistory": "Voir mes réservations"
+  "reservationViewHistory": "Voir mes réservations",
+  "profileAccountSettings": "Paramètres du compte",
+  "profileBecomeOwner": "Devenir propriétaire",
+  "profileClientRole": "Client",
+  "profileContacts": "Contacts",
+  "profileDemoIdentity": "Profil de démonstration : connexion et données du compte à intégrer.",
+  "profileOwnerSubtitle": "Rentabilisez votre salle"
 }

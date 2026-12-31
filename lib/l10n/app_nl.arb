@@ -135,5 +135,11 @@
   "reservationStatusRejected": "Geweigerd",
   "reservationToday": "Vandaag",
   "reservationUpcoming": "Komend",
-  "reservationViewHistory": "Mijn reserveringen bekijken"
+  "reservationViewHistory": "Mijn reserveringen bekijken",
+  "profileAccountSettings": "Accountinstellingen",
+  "profileBecomeOwner": "Verhuurder worden",
+  "profileClientRole": "Klant",
+  "profileContacts": "Contacten",
+  "profileDemoIdentity": "Demoprofiel: aanmelden en accountgegevens worden later gekoppeld.",
+  "profileOwnerSubtitle": "Verdien geld met uw zaal"
 }

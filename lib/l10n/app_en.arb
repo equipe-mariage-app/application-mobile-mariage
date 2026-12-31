@@ -135,5 +135,11 @@
   "reservationStatusRejected": "Rejected",
   "reservationToday": "Today",
   "reservationUpcoming": "Upcoming",
-  "reservationViewHistory": "View my bookings"
+  "reservationViewHistory": "View my bookings",
+  "profileAccountSettings": "Account settings",
+  "profileBecomeOwner": "Become a venue owner",
+  "profileClientRole": "Client",
+  "profileContacts": "Contacts",
+  "profileDemoIdentity": "Demo profile: sign-in and account data are not yet connected.",
+  "profileOwnerSubtitle": "Earn from your venue"
 }
