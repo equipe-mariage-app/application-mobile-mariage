@@ -152,5 +152,16 @@
   "settingsReferOwner": "Refer a venue owner",
   "settingsSubtitle": "Manage your account and preferences.",
   "settingsTerms": "Terms and conditions",
-  "settingsTitle": "Settings \u0026 Options"
+  "settingsTitle": "Settings \u0026 Options",
+  "helpAnswerAccount": "Account editing will be available after sign-in and user profile integration.",
+  "helpAnswerBooking": "Open a venue from the catalogue and select Book. You can choose a date and submit a demo request. Real bookings will become available when the server is connected.",
+  "helpAnswerContact": "Support is not connected yet. This section will be completed when official contact details and the support process are available.",
+  "helpAnswerVenue": "In Settings \u0026 Options, select Publish a new venue. You can create a listing and add availability dates. The current version uses demo data.",
+  "helpDemoNotice": "Demo help centre: some features are still in development.",
+  "helpFrequentlyAsked": "Frequently asked questions",
+  "helpIntroduction": "How can we help? Find answers to the most frequently asked questions.",
+  "helpQuestionAccount": "How can I edit my personal information?",
+  "helpQuestionBooking": "How do I book a venue?",
+  "helpQuestionContact": "How do I contact support?",
+  "helpQuestionVenue": "How do I publish my venue?"
 }

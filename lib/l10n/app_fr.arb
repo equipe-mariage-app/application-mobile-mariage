@@ -176,5 +176,16 @@
   "settingsReferOwner": "Parrainer un propriétaire",
   "settingsSubtitle": "Gérez votre compte et vos préférences.",
   "settingsTerms": "Conditions générales",
-  "settingsTitle": "Paramètres \u0026 Options"
+  "settingsTitle": "Paramètres \u0026 Options",
+  "helpAnswerAccount": "La modification des informations du compte sera disponible après l\u0027intégration de la connexion et du profil utilisateur.",
+  "helpAnswerBooking": "Depuis le catalogue, ouvrez la fiche d\u0027une salle et choisissez Réserver. Vous pouvez sélectionner une date et envoyer une demande de démonstration. La réservation réelle sera disponible après la connexion au serveur.",
+  "helpAnswerContact": "Le service d\u0027assistance n\u0027est pas encore connecté. Cette rubrique sera complétée lorsque les coordonnées officielles et le parcours de contact seront disponibles.",
+  "helpAnswerVenue": "Depuis Paramètres \u0026 Options, sélectionnez Publier une nouvelle salle. Vous pourrez créer une annonce et renseigner vos disponibilités. L\u0027enregistrement utilise actuellement des données de démonstration.",
+  "helpDemoNotice": "Centre d\u0027aide provisoire : certaines fonctionnalités sont encore en développement.",
+  "helpFrequentlyAsked": "Questions fréquentes",
+  "helpIntroduction": "Comment pouvons-nous vous aider ? Retrouvez les réponses aux questions les plus fréquentes.",
+  "helpQuestionAccount": "Comment modifier mes informations personnelles ?",
+  "helpQuestionBooking": "Comment réserver une salle ?",
+  "helpQuestionContact": "Comment contacter l\u0027assistance ?",
+  "helpQuestionVenue": "Comment publier ma salle ?"
 }

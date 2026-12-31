@@ -1,29 +1,41 @@
-
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/sallio_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import 'centre_aide_page.dart';
 
-class ParametresOptionsPage extends StatelessWidget {
-  const ParametresOptionsPage({
-    super.key,
-    required this.onPublierSalle,
-  });
+class ParametresOptionsPage extends StatefulWidget {
+  const ParametresOptionsPage({super.key, required this.onPublierSalle});
 
   final VoidCallback onPublierSalle;
 
-  void _indisponible(BuildContext context) {
+  @override
+  State<ParametresOptionsPage> createState() => _ParametresOptionsPageState();
+}
+
+class _ParametresOptionsPageState extends State<ParametresOptionsPage> {
+  bool _afficherAide = false;
+
+  void _indisponible() {
     final textes = AppLocalizations.of(context);
 
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(textes.screenUnavailable)),
-      );
+      ..showSnackBar(SnackBar(content: Text(textes.screenUnavailable)));
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_afficherAide) {
+      return CentreAidePage(
+        onRetour: () {
+          setState(() {
+            _afficherAide = false;
+          });
+        },
+      );
+    }
+
     final textes = AppLocalizations.of(context);
 
     return SafeArea(
@@ -38,7 +50,6 @@ class ParametresOptionsPage extends StatelessWidget {
               fontWeight: FontWeight.w800,
             ),
           ),
-
           const SizedBox(height: 24),
 
           // Mise en avant : publier une salle.
@@ -46,15 +57,12 @@ class ParametresOptionsPage extends StatelessWidget {
             color: const Color(0xFFFFF3E9),
             borderRadius: BorderRadius.circular(12),
             child: InkWell(
-              onTap: onPublierSalle,
+              onTap: widget.onPublierSalle,
               borderRadius: BorderRadius.circular(12),
               child: Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  border: Border.all(
-                    color: SallioColors.accent,
-                    width: 1,
-                  ),
+                  border: Border.all(color: SallioColors.accent, width: 1),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -62,17 +70,12 @@ class ParametresOptionsPage extends StatelessWidget {
                     const CircleAvatar(
                       radius: 21,
                       backgroundColor: SallioColors.accent,
-                      child: Icon(
-                        Icons.add,
-                        color: Colors.white,
-                        size: 25,
-                      ),
+                      child: Icon(Icons.add, color: Colors.white, size: 25),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             textes.settingsPublishVenue,
@@ -98,53 +101,52 @@ class ParametresOptionsPage extends StatelessWidget {
               ),
             ),
           ),
-
           const SizedBox(height: 18),
 
           _LigneOption(
             icone: Icons.person,
             couleur: const Color(0xFF665093),
             titre: textes.profileAccountSettings,
-            onTap: () => _indisponible(context),
+            onTap: _indisponible,
           ),
           _LigneOption(
             icone: Icons.help_outline,
             couleur: const Color(0xFFE44470),
             titre: textes.settingsHelpCenter,
-            onTap: () => _indisponible(context),
+            onTap: () {
+              setState(() {
+                _afficherAide = true;
+              });
+            },
           ),
           _LigneOption(
             icone: Icons.public,
             couleur: const Color(0xFF53616D),
             titre: textes.settingsPublicProfile,
-            onTap: () => _indisponible(context),
+            onTap: _indisponible,
           ),
           _LigneOption(
             icone: Icons.lock_outline,
             couleur: const Color(0xFFDC9C30),
             titre: textes.settingsPrivacy,
-            onTap: () => _indisponible(context),
+            onTap: _indisponible,
           ),
           _LigneOption(
             icone: Icons.card_giftcard,
-            couleur: const Color(0xFFFF6B00),
+            couleur: SallioColors.accent,
             titre: textes.settingsReferOwner,
-            onTap: () => _indisponible(context),
+            onTap: _indisponible,
           ),
           _LigneOption(
             icone: Icons.description_outlined,
             couleur: const Color(0xFF8995A5),
             titre: textes.settingsTerms,
-            onTap: () => _indisponible(context),
+            onTap: _indisponible,
           ),
 
           const SizedBox(height: 14),
-
-          // Déconnexion séparée et en rouge.
           ListTile(
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 8,
-            ),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 8),
             leading: const Icon(
               Icons.logout,
               size: 19,
@@ -158,7 +160,7 @@ class ParametresOptionsPage extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
-            onTap: () => _indisponible(context),
+            onTap: _indisponible,
           ),
         ],
       ),
@@ -184,23 +186,14 @@ class _LigneOption extends StatelessWidget {
     return Column(
       children: [
         ListTile(
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 8,
-          ),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 8),
           leading: SizedBox(
             width: 24,
-            child: Icon(
-              icone,
-              size: 19,
-              color: couleur,
-            ),
+            child: Icon(icone, size: 19, color: couleur),
           ),
           title: Text(
             titre,
-            style: const TextStyle(
-              fontSize: 14,
-              color: SallioColors.primary,
-            ),
+            style: const TextStyle(fontSize: 14, color: SallioColors.primary),
           ),
           trailing: const Icon(
             Icons.chevron_right,

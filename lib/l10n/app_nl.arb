@@ -152,5 +152,16 @@
   "settingsReferOwner": "Een zaalverhuurder uitnodigen",
   "settingsSubtitle": "Beheer uw account en voorkeuren.",
   "settingsTerms": "Algemene voorwaarden",
-  "settingsTitle": "Instellingen \u0026 Opties"
+  "settingsTitle": "Instellingen \u0026 Opties",
+  "helpAnswerAccount": "Het wijzigen van accountgegevens wordt beschikbaar na de integratie van aanmelden en gebruikersprofielen.",
+  "helpAnswerBooking": "Open een zaal vanuit de catalogus en kies Reserveren. U kunt een datum kiezen en een demoaanvraag indienen. Echte reserveringen zijn beschikbaar zodra de server is gekoppeld.",
+  "helpAnswerContact": "De ondersteuning is nog niet gekoppeld. Deze rubriek wordt aangevuld zodra de officiële contactgegevens en het contactproces beschikbaar zijn.",
+  "helpAnswerVenue": "Kies Een nieuwe zaal publiceren bij Instellingen \u0026 Opties. U kunt een advertentie maken en beschikbaarheidsdatums toevoegen. De huidige versie gebruikt demogegevens.",
+  "helpDemoNotice": "Voorlopig helpcentrum: sommige functies zijn nog in ontwikkeling.",
+  "helpFrequentlyAsked": "Veelgestelde vragen",
+  "helpIntroduction": "Hoe kunnen we u helpen? Hier vindt u antwoorden op veelgestelde vragen.",
+  "helpQuestionAccount": "Hoe wijzig ik mijn persoonlijke gegevens?",
+  "helpQuestionBooking": "Hoe reserveer ik een zaal?",
+  "helpQuestionContact": "Hoe neem ik contact op met de ondersteuning?",
+  "helpQuestionVenue": "Hoe publiceer ik mijn zaal?"
 }
