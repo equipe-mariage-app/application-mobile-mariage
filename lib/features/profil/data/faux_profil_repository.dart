@@ -1,11 +1,11 @@
 import '../domain/profil_utilisateur.dart';
-import 'profil_repository.dart';
+import '../domain/profil_repository.dart';
 
 class FauxProfilRepository implements ProfilRepository {
   ProfilUtilisateur _profil = const ProfilUtilisateur(
     id: 'demo-user',
-    prenom: 'Marcin',
-    nom: 'Tznadel',
+    prenom: 'Compte',
+    nom: 'Démo',
     email: '',
     estProprietaire: false,
   );

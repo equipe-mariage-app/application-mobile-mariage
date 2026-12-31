@@ -29,7 +29,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Mon profil public'), findsOneWidget);
-    expect(find.text('Marcin Tznadel'), findsOneWidget);
+    expect(find.text('Compte Démo'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.arrow_back));
     await tester.pumpAndSettle();
