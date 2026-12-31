@@ -1,4 +1,3 @@
-
 import '../domain/jour_reservation.dart';
 import '../domain/reservation_repository.dart';
 
@@ -20,8 +19,7 @@ class FauxReservationRepository implements ReservationRepository {
 
     // Répéter une tentative ne crée pas de doublon.
     if (existante != null) {
-      if (existante.salleId != salleId ||
-          existante.jour != jour) {
+      if (existante.salleId != salleId || existante.jour != jour) {
         throw const ReservationException(
           ErreurReservation.lectureOuEcritureImpossible,
         );
