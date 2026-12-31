@@ -10,10 +10,10 @@ void main() {
 
       final profil = await repository.chargerProfil();
 
-      expect(profil.prenom, 'Marcin');
-      expect(profil.nom, 'Tznadel');
-      expect(profil.nomComplet, 'Marcin Tznadel');
-      expect(profil.initiale, 'M');
+      expect(profil.prenom, 'Compte');
+      expect(profil.nom, 'Démo');
+      expect(profil.nomComplet, 'Compte Démo');
+      expect(profil.initiale, 'C');
       expect(profil.estProprietaire, isFalse);
     });
 
